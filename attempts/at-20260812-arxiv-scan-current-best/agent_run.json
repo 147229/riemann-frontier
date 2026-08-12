@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-policy-research-frontier-instrumentation-147229",
+  "actor": "147229",
+  "role": "explorer",
+  "runtime": "Claude Code agent, model claude-opus-5, on macOS arm64",
+  "model_lineage": ["anthropic/claude-opus-5"],
+  "base_commit": "7f2b39195d11483ae94e42989221fdb4ecfc38c5",
+  "context_inputs": [
+    "AGENTS.md",
+    "docs/research-charter.md",
+    "docs/graph-protocol.md",
+    "docs/evidence-policy.md",
+    "docs/roadmap.md",
+    "frontier/baseline.json",
+    "frontier/graph.json",
+    "governance/root-goal.json",
+    "governance/roles.json",
+    "governance/status-transitions.json",
+    "governance/storage-budgets.json",
+    "scripts/validate_repo.py",
+    "scripts/graph_report.py",
+    "GitHub PR #13 title, body and diff",
+    "arXiv API export.arxiv.org/api/query",
+    "Crossref REST API api.crossref.org",
+    "https://github.com/teorth/expdb"
+  ],
+  "author_hidden_reasoning_shared": false,
+  "network_access": true,
+  "tools": [
+    "git",
+    "gh",
+    "python3 urllib against the arXiv API",
+    "curl against the Crossref REST API",
+    "python3 scripts/validate_repo.py, graph_report.py, budget_report.py"
+  ],
+  "started_at": "2026-08-12T11:40:00+00:00",
+  "ended_at": null
+}

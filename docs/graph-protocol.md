@@ -88,17 +88,46 @@ The synthesizer connects accepted artifacts but cannot promote them.
 
 ## Independence
 
-Independence is a property of the information path, not just model names. Two runs are not independent if the second received the first run's hidden reasoning, mutable worktree, or unpublished expected output. Reviewers may receive the public claim, declared evidence, and precise reproduction instructions.
+Independence has two dimensions and they fail differently.
+
+**Information-path independence** is a gate. Two runs are not independent if the second
+received the first run's hidden reasoning, mutable worktree, or unpublished expected
+output. Reviewers may receive the public claim, declared evidence, and precise
+reproduction instructions. A review that fails this gate is not a review.
+
+**Model-lineage independence** is reported, never gated. Two runs on the same model
+family share training data, tokenizer, and failure modes, so agreement between them is
+weaker evidence than the role names suggest. The precedent is already in this
+repository: Arb's zero counting descends algorithmically from Arias de Reyna's mpmath
+implementation, so checking one against the other is self-confirmation rather than
+independent measurement. The same argument applies one level up, to the agents.
+
+It is a report and not a gate for two reasons. Same-lineage review is still real work
+and often the only review available. And a hard requirement would produce false
+declarations rather than diverse reviewers.
+
+What must not happen is that a same-lineage review is silently counted as if it were
+fully independent. So a review whose `independence` block declares
+`reviewer_model_lineage` overlapping the author's `model_lineage` must also carry
+`shared_lineage_note` saying what that leaves unchecked, and a declared
+`model_lineage_disjoint` that contradicts the two declared lineages is an error.
+Undeclared lineage on either side is a warning: the review still counts, and its
+independence is recorded as established for the information path only.
 
 Each `agent_run.json` records:
 
 - actor and runtime;
 - role;
+- model lineage, as `provider/model` entries;
 - base commit;
 - context inputs;
 - tools and network access;
 - whether author reasoning was shared;
 - output commit or artifact hash.
+
+Neither dimension is sufficient. A different model reading the author's scratch
+reasoning is not independent, and a same-model run in a clean environment from the
+published package is independent along the axis that usually matters more.
 
 ## Lifecycle
 

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "id": "at-20260812-arxiv-scan-current-best",
+  "title": "Establishing current best from a dated arXiv abstract scan, triaged by author recognition",
+  "track": "infrastructure",
+  "targeted": {
+    "baseline_ids": ["critical-line-proportion-5-12", "zero-density-exponent-30-13", "de-bruijn-newman-upper-0-22"],
+    "node_ids": []
+  },
+  "approach": "docs/evidence-policy.md requires a dated literature check and a primary source before the words current best may be used. The route tried was: query the arXiv API per quantity with an abstract keyword search, sortBy submittedDate descending, max_results 12; scan the returned titles; fetch abstracts for the hits that looked like improvements; confirm with a targeted author-name search; then verify the journal DOI through Crossref content negotiation. Applied to the classical zero-free-region constant, the route returned 5.558691 from Mossinghoff-Trudgian-Yang, arXiv:2212.06867v1, and that value was about to be registered as the baseline.",
+  "outcome": "route-refuted",
+  "first_blocking_step": "Triage of the scan, not the scan itself. The superseding paper was already the top hit of the first query: abs:\"zero-free region\" AND abs:\"zeta\" returned arXiv:2603.21490v1, \"Zero-free regions inspired by work of Heath-Brown\", dated 2026-03-23, in position one. It was skipped because its title carried no recognizable constant and no familiar author, and attention went to hits further down whose authors were known. The targeted author search that followed then felt like corroboration while only re-confirming the already-chosen paper. The stale value was caught by reading open PR #13, in which actor 147227 had formalized arXiv:2603.21490v1 Theorem 2 as denominator 4.8594 for t >= 3, superseding 5.558691. Two independent cheap signals, the top scan hit and an open PR on the same track, had both already carried the answer.",
+  "what_would_unblock": "A current-best check is not complete until, per quantity, the most recent hits have been opened in date order until one is read that is plainly not about the target quantity, and until open Issues, PRs and remote branches on the same track have been read. Neither step was expensive here; both were skipped. Author-name recognition is a discovery heuristic and must not be used as a ranking for currency, because the paper that moves a constant is exactly the one whose authors are not yet associated with it.",
+  "author_run_id": "run-policy-research-frontier-instrumentation-147229",
+  "source_ids": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths", "guth-maynard-2026-large-values", "polymath15-2019-dbn-upper-bound", "tao-trudgian-yang-antedb"],
+  "evidence_level": "E2",
+  "limitations": [
+    "The failure is recorded for one quantity, the classical zero-free-region constant. It was not measured how often the same triage misses on other quantities.",
+    "This attempt does not establish that the corrected procedure is sufficient. It establishes that the procedure used was not.",
+    "The three targeted baselines were registered in the same pull request with supersession_watch fields produced by the refuted procedure, after applying the date-order correction. Those fields are therefore dated evidence that a scan was run on 2026-08-12, not a guarantee that the value is current.",
+    "Only arXiv and Crossref were queried. Journal early-access pages, MathSciNet, zbMATH and author homepages were not, so a result published outside arXiv would have been missed by every version of this procedure.",
+    "The catch was luck of ordering: PR #13 happened to be open and on the same track. A track with no concurrent contributor gets no second signal."
+  ],
+  "not_a_claim": true
+}

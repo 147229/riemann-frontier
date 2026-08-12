@@ -11,6 +11,7 @@
     "actor": {"type": "string", "minLength": 1},
     "role": {"enum": ["explorer", "formalizer", "falsifier", "verifier", "reproducer", "auditor", "synthesizer", "steward"]},
     "runtime": {"type": "string", "minLength": 2},
+    "model_lineage": {"type": "array", "items": {"type": "string", "minLength": 3}, "minItems": 1},
     "base_commit": {"type": "string", "pattern": "^([a-f0-9]{40}|UNCOMMITTED-INITIAL-SCAFFOLD)$"},
     "result_commit": {"type": ["string", "null"]},
     "context_inputs": {"type": "array", "items": {"type": "string"}},

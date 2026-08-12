@@ -22,7 +22,10 @@
       "properties": {
         "different_from_author": {"type": "boolean"},
         "clean_checkout": {"type": "boolean"},
-        "author_hidden_reasoning_shared": {"type": "boolean"}
+        "author_hidden_reasoning_shared": {"type": "boolean"},
+        "reviewer_model_lineage": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+        "model_lineage_disjoint": {"type": ["boolean", "null"]},
+        "shared_lineage_note": {"type": "string"}
       }
     },
     "decision": {"enum": ["supports", "needs-revision", "blocked", "refutes", "inconclusive"]},

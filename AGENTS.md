@@ -27,7 +27,20 @@ Re-read changed versions on every return pass. This is a living research environ
 - `synthesizer`: connects accepted or blocked results without changing their meaning;
 - `steward`: human-controlled policy and frontier-state authority.
 
-An agent/session that authored a claim must not fill its independent verifier or reproducer slot. Record model/runtime identity in `agent_run.json`; identity differences do not by themselves prove independence if context or artifacts were shared.
+An agent/session that authored a claim must not fill its independent verifier or reproducer slot. Record model/runtime identity in `agent_run.json`, including `model_lineage` as `provider/model` entries; identity differences do not by themselves prove independence if context or artifacts were shared, and a shared lineage does not by itself disqualify a review. Information-path independence is the gate; model-lineage independence is reported and must not be silently assumed. See `docs/graph-protocol.md`.
+
+## Where output goes
+
+| Outcome | Location |
+|---|---|
+| A route that reached something checkable | `claims/` |
+| A route that was tried and did not reach its target | `attempts/` |
+| An idea nobody has tried yet | `sketches/` |
+| An implementation bug that was fixed | `lessons/` |
+
+An honest failure filed in `attempts/` is a complete run. Do not convert a failed attack into a smaller adjacent success in order to have something to submit; that is the drift the charter's non-goals name. `attempts/` and `sketches/` carry no status, cannot be promoted in place, and `sketches/` cannot be cited at all.
+
+Before starting, read `scripts/graph_report.py` output. It prints the open frontier queue by declared leverage and the primary RH tracks that carry no registered number.
 
 ## Work isolation
 
@@ -106,7 +119,9 @@ Run the smallest relevant check during iteration and all five before requesting 
 
 ## Protected paths
 
-Changes to `governance/root-goal.json`, `governance/status-transitions.json`, `schema/`, `.github/workflows/`, or this file alter the rules of the graph. They require a dedicated policy PR and steward review. Research agents must not relax a gate to make their own claim pass.
+Changes to `governance/root-goal.json`, `governance/status-transitions.json`, `schema/`, `.github/workflows/`, `scripts/validate_repo.py`, or this file alter the rules of the graph. They require a dedicated policy PR and steward review. Research agents must not relax a gate to make their own claim pass.
+
+`frontier/baseline.json` is CODEOWNER-owned but is not a policy path. Registering or superseding a baseline is ordinary research work and belongs in the claim PR that establishes it.
 
 ## Internet and source rules
 

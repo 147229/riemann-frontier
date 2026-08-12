@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/riemann-frontier/attempt.schema.json",
+  "title": "Recorded attempt against a registered baseline that did not reach it",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "title", "track", "targeted", "approach", "outcome", "first_blocking_step", "what_would_unblock", "author_run_id", "evidence_level", "limitations", "not_a_claim"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^at-[0-9]{8}-[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 10},
+    "track": {"enum": ["rh-zero-location", "rh-zero-density", "rh-zero-free-regions", "rh-explicit-bounds", "rh-computation", "rh-equivalent-criteria", "rh-formalization", "prime-correlations", "infrastructure"]},
+    "targeted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["baseline_ids", "node_ids"],
+      "properties": {
+        "baseline_ids": {"type": "array", "items": {"type": "string"}},
+        "node_ids": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "approach": {"type": "string", "minLength": 40},
+    "outcome": {"enum": ["route-refuted", "route-stalled", "route-inconclusive", "route-superseded"]},
+    "first_blocking_step": {"type": "string", "minLength": 40},
+    "what_would_unblock": {"type": "string", "minLength": 1},
+    "author_run_id": {"type": "string", "minLength": 3},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "evidence_level": {"enum": ["E0", "E1", "E2"]},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "not_a_claim": {"const": true}
+  }
+}

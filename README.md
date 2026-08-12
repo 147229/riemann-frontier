@@ -188,6 +188,8 @@ CLAUDE.md                    Claude Code 入口 / Claude Code entry point
 frontier/graph.json          机器可读研究图 / machine-readable graph
 frontier/baseline.json       带日期与来源的边界 / dated, sourced baseline
 claims/<claim-id>/           研究 claim 包 / research claim packages
+attempts/<attempt-id>/       未达成的路线记录 / routes tried that fell short
+sketches/                    E0 想法暂存，不可被引用 / E0 ideas, uncitable by design
 reviews/<claim-id>/          独立审核工件 / independent reviews
 decisions/                   Steward 裁决 / steward decisions
 governance/                  根目标、角色、状态 / goal, roles, states
