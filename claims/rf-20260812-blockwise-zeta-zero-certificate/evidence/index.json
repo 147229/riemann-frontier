@@ -7,7 +7,8 @@
     "python3 code/merge_blocks.py blocks_priority/*.json --csv-out blocks.csv --summary-out summary_priority.json",
     "python3 code/merge_blocks.py blocks_global/*.json --summary-out summary_global.json",
     "python3 code/allocation_stats.py blocks_global blocks_priority",
-    "python3 code/boundary_check.py --t-max 100000 --step 1000"
+    "python3 code/boundary_check.py --t-max 100000 --step 1000",
+    "./code/test_run_range_safety.sh"
   ],
   "inputs": [
     "height range (0, 100000], tiled by 100 blocks of height 1000",
@@ -64,8 +65,13 @@
     },
     {
       "path": "code/run_range.sh",
-      "sha256": "13ba28ac6bfc5872e03eda6dc383e5d0c6e79b96d4bdf9d0f87ae229a308c29c",
-      "description": "shards the 100 blocks across worker processes"
+      "sha256": "0ec447f352ef162d934824782a22dd121446b4f83ec8742ac7d0b5ba32d0cc27",
+      "description": "shards the 100 blocks across worker processes; creates only a new relative output directory under a validated parent"
+    },
+    {
+      "path": "code/test_run_range_safety.sh",
+      "sha256": "153704459f15489c097202a2718c0c4893a96dda5f63d2916725c3c56ef2e414",
+      "description": "author-side regression for root, checkout-root, empty, traversal, absolute, missing-parent, and existing output targets"
     }
   ],
   "external_artifacts": [],
@@ -87,6 +93,23 @@
     "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
     "note": "both hosts ran byte-identical software stacks, so the cross-host repeat tests determinism only and carries no environmental diversity"
   },
+  "author_fix_checks": {
+    "scope": "Author-side explorer safety regression only; this is not independent verification, reproduction, or falsification.",
+    "command": "./code/test_run_range_safety.sh",
+    "exit_code": 0,
+    "unsafe_target_cases": [
+      {"case": "filesystem_root", "argument": "/", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "root_parent_new", "argument": "run-range-safety-must-not-create from /", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "checkout_root", "argument": "the exact checkout root", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "empty", "argument": "", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "dot", "argument": ".", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "dotdot", "argument": "..", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "traversal", "argument": "nested/../escape", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "absolute_new", "argument": "an absolute nonexistent path", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "missing_parent", "argument": "missing/child", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "existing_directory", "argument": "an existing directory containing a sentinel", "exit_code": 64, "sentinels_preserved": true}
+    ]
+  },
   "deterministic": true,
   "random_seeds": [],
   "known_gaps": [
@@ -96,6 +119,6 @@
     "Sign-change brackets are recorded; no zero ordinate is claimed to any stated accuracy.",
     "Block height 1000 was not varied. Re-tiling at height 500 or 2000 to confirm the same total is not yet done.",
     "The measured 79 percent refinement saving is a measurement at height 1e5 only, where the precision ladder never escalated past its first rung and bisection never went below depth 3. It is not an extrapolation to larger heights.",
-    "No large artifact required an external content-addressed pointer; the whole package is 60 KB against a 256 KB claim budget."
+    "No large artifact required an external content-addressed pointer; the package remains below the 256 KB claim budget."
   ]
 }

@@ -37,6 +37,13 @@ Full range, both refinement orders, then composition and the allocation table:
     python3 code/allocation_stats.py blocks_global blocks_priority
     python3 code/boundary_check.py --t-max 100000 --step 1000
 
+Each `run_range.sh` output must be a normalized relative path to a new, nonexistent
+directory under an existing parent. The driver rejects absolute, root, traversal, and
+existing targets and never clears or reuses a caller-owned directory. Run its safety
+contract regression without python-flint:
+
+    ./code/test_run_range_safety.sh
+
 ## Expected observations
 
 `verify_block.py` exits 0 when the block certifies and 2 when it does not.

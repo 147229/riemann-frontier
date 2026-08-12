@@ -22,9 +22,9 @@ certified in isolation; the blocks compose by adjacency and count-chaining only.
 
 ## Why this changes a boundary
 
-It does not. `frontier/baseline.json` records the rigorous verification of the Riemann
-Hypothesis to height `3*10^12` by Platt and Trudgian; height `10^5` is roughly seven
-orders of magnitude below that boundary and moves nothing.
+It does not. Platt and Trudgian's registered published result rigorously verifies the
+Riemann Hypothesis to height `3*10^12`; height `10^5` is roughly seven orders of
+magnitude below that published boundary and moves nothing.
 
 What this contributes is a reusable **allocation** result for the method behind that
 boundary. The work is decomposed into independently checkable blocks with a fixed
