@@ -20,7 +20,8 @@
   "limitations": [
     "This certifies only admissibility and diameter of one cited tuple, not the lower-bound half of H(50)=246.",
     "It does not reproduce the variational inequality M_{50,epsilon} > 4 or the full proof of H_1 <= 246.",
-    "It is adjacent to RH and does not imply RH, twin primes, or any universal conclusion from a finite computation."
+    "It is adjacent to RH and does not imply RH, twin primes, or any universal conclusion from a finite computation.",
+    "The merger regression tests are E2 author evidence from actor 147229 in the formalizer role, not independent reproduction or review."
   ],
   "supersedes": []
 }

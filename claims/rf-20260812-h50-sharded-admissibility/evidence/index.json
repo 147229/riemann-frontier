@@ -1,6 +1,20 @@
 {
   "schema_version": "1.0.0",
   "claim_id": "rf-20260812-h50-sharded-admissibility",
+  "actor": "147229",
+  "role": "formalizer",
+  "evidence_level": "E2",
+  "author_computation_code_commit": "60a27841106c0332df78e9f3965b9331c96814e6",
+  "merge_contract_regression_commit": "a4df36c358dc80aa0cbbb8ee5a94c86ee10447c0",
+  "merge_contract_regression_script_sha256": "575b7dbd67168f7f5705d4bec6fed6683ff4ebea553aa61999a2312a594afb87",
+  "merge_contract_regression_environment": {
+    "python": "3.9.6 (default, Apr 17 2026, 18:15:52) [Clang 21.0.0 (clang-2100.1.1.101)]",
+    "os": "macOS 26.2 build 25C56; Darwin 25.2.0 arm64",
+    "libraries": "Python standard library only",
+    "deterministic": true,
+    "random_seed": null,
+    "temporary_artifacts": "created under tempfile.TemporaryDirectory and removed automatically"
+  },
   "commands": [
     {
       "command": "curl -fL --retry 3 --output 1407.4897v4.tar https://arxiv.org/e-print/1407.4897v4",
@@ -8,29 +22,65 @@
       "purpose": "retrieve the immutable-version author source bundle"
     },
     {
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py merge --input claims/rf-20260812-h50-sharded-admissibility/evidence/h50-tuple.json --code-commit 60a27841106c0332df78e9f3965b9331c96814e6 --shards claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-1.json claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-2.json claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-3.json --output /tmp/h50-author-merged.json",
+      "exit_code": 0,
+      "output_sha256": "f9518390b92efd9576655830b3806070942f7d21893e9aa4c1d5664121b77b2f",
+      "purpose": "re-merge the three committed author shards with their frozen computation-code identifier"
+    },
+    {
+      "command": "python3 -c 'import json; from pathlib import Path; root=Path(\"claims/rf-20260812-h50-sharded-admissibility/evidence/author-run\"); merged=json.loads((root/\"merged.json\").read_text()); serial=json.loads((root/\"local-serial.json\").read_text()); assert merged[\"records\"] == serial[\"records\"]; print(\"serial-vs-sharded records: IDENTICAL\")'",
+      "exit_code": 0,
+      "stdout": "serial-vs-sharded records: IDENTICAL"
+    },
+    {
       "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test",
       "exit_code": 0,
-      "stdout": "self-test: PASS"
+      "stdout": "merge-contract positive: PASS (merge_exit_code=0, expected_error=\"\")\nmerge-contract missing-cover: PASS (merge_exit_code=1, expected_error=\"ERROR: shards do not exactly cover required primes [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]\")\nmerge-contract overlap: PASS (merge_exit_code=1, expected_error=\"ERROR: shard prime sets overlap\")\nmerge-contract cross-commit: PASS (merge_exit_code=1, expected_error=\"ERROR: shard field code_commit mismatch\")\nmerge-contract cross-input: PASS (merge_exit_code=1, expected_error=\"ERROR: shard field input_sha256 mismatch\")\nmerge-contract altered-record: PASS (merge_exit_code=1, expected_error=\"ERROR: shard residue record mismatch\")\nself-test: PASS",
+      "purpose": "run the deterministic positive merge and fail-closed regression suite"
+    }
+  ],
+  "merge_contract_tests": [
+    {
+      "category": "missing-cover",
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test --case missing-cover",
+      "test_exit_code": 0,
+      "merger_exit_code": 1,
+      "expected_error": "ERROR: shards do not exactly cover required primes [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]",
+      "stdout": "merge-contract missing-cover: PASS (merge_exit_code=1, expected_error=\"ERROR: shards do not exactly cover required primes [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]\")\nself-test: PASS"
     },
     {
-      "command": "local two-shard merge followed by missing-shard and overlapping-shard negative checks",
-      "exit_code": 0,
-      "purpose": "pre-commit functional and rejection-path check; temporary outputs removed"
+      "category": "overlap",
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test --case overlap",
+      "test_exit_code": 0,
+      "merger_exit_code": 1,
+      "expected_error": "ERROR: shard prime sets overlap",
+      "stdout": "merge-contract overlap: PASS (merge_exit_code=1, expected_error=\"ERROR: shard prime sets overlap\")\nself-test: PASS"
     },
     {
-      "command": "three exact-SHA shard commands recorded per host in evidence/author-run/provenance.json",
-      "exit_code": 0,
-      "purpose": "author-directed heterogeneous server run at code commit 60a27841106c0332df78e9f3965b9331c96814e6"
+      "category": "cross-commit/input",
+      "subcase": "cross-commit",
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test --case cross-commit",
+      "test_exit_code": 0,
+      "merger_exit_code": 1,
+      "expected_error": "ERROR: shard field code_commit mismatch",
+      "stdout": "merge-contract cross-commit: PASS (merge_exit_code=1, expected_error=\"ERROR: shard field code_commit mismatch\")\nself-test: PASS"
     },
     {
-      "command": "python3 check_admissibility.py merge with yinxing-1.json yinxing-2.json yinxing-3.json, followed by an all-prime local serial shard and residue-record equality assertion",
-      "exit_code": 0,
-      "stdout": "serial-vs-sharded records: IDENTICAL; admissible: true; diameter: 246"
+      "category": "cross-commit/input",
+      "subcase": "cross-input",
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test --case cross-input",
+      "test_exit_code": 0,
+      "merger_exit_code": 1,
+      "expected_error": "ERROR: shard field input_sha256 mismatch",
+      "stdout": "merge-contract cross-input: PASS (merge_exit_code=1, expected_error=\"ERROR: shard field input_sha256 mismatch\")\nself-test: PASS"
     },
     {
-      "command": "find each exact /tmp/rf-h50-60a27841106c-yinxing-* task directory -mindepth 1 -depth -delete; rmdir; assert absent",
-      "exit_code": 0,
-      "purpose": "remove all temporary server checkouts and outputs after download"
+      "category": "altered-record",
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test --case altered-record",
+      "test_exit_code": 0,
+      "merger_exit_code": 1,
+      "expected_error": "ERROR: shard residue record mismatch",
+      "stdout": "merge-contract altered-record: PASS (merge_exit_code=1, expected_error=\"ERROR: shard residue record mismatch\")\nself-test: PASS"
     }
   ],
   "inputs": [
@@ -41,6 +91,11 @@
     }
   ],
   "outputs": [
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py",
+      "sha256": "575b7dbd67168f7f5705d4bec6fed6683ff4ebea553aa61999a2312a594afb87",
+      "result": "deterministic merger fail-closed regression suite at commit a4df36c358dc80aa0cbbb8ee5a94c86ee10447c0"
+    },
     {
       "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-1.json",
       "sha256": "368d10cb2bb854e3edd93da7c851696a999dac1262bc2063e869e3914c1bea6f",
@@ -87,6 +142,8 @@
   "known_gaps": [
     "No independent reproducer has checked the tuple transcription or rerun the computation.",
     "The three hosts were directed by one author run and do not provide independence despite their different environments.",
+    "The merger regression suite was added and run by actor 147229 in the continuing formalizer role; it is E2 author evidence, not independent reproduction or review.",
+    "The committed author shards retain frozen computation-code commit 60a27841106c0332df78e9f3965b9331c96814e6; the later regression commit tests fail-closed merger behavior without claiming those historical shards were regenerated.",
     "The computation does not establish the optimality of diameter 246 or any analytic bounded-gap implication.",
     "The 9:4:2 allocation is a capacity heuristic; this tiny workload is not timing evidence for speedup or optimal scheduling.",
     "Claude Code 2.1.170 returned no model tokens in repeated read-only attempts, so no Claude model verdict or independent audit is claimed."
