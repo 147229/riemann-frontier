@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "run-rf-20260813-geh6-parity-ceiling-147229",
+  "actor": "147229",
+  "role": "formalizer",
+  "runtime": "Codex desktop primary agent on macOS arm64, standard library Python 3.9.6 for the citation checker; source PDF retrieved 2026-08-13",
+  "base_commit": "7f2b39195d11483ae94e42989221fdb4ecfc38c5",
+  "result_commit": null,
+  "context_inputs": [
+    "AGENTS.md",
+    "docs/research-charter.md",
+    "docs/graph-protocol.md",
+    "docs/evidence-policy.md",
+    "frontier/baseline.json",
+    "frontier/graph.json",
+    "governance/roles.json",
+    "governance/status-transitions.json",
+    "schema/claim.schema.json",
+    "sources/registry.json",
+    "claims/rf-20260812-weighted-5-8-scope-audit/claim.json",
+    "GitHub issue #1",
+    "GitHub PR #8",
+    "GitHub PR #10",
+    "https://arxiv.org/pdf/1407.4897v4"
+  ],
+  "author_hidden_reasoning_shared": false,
+  "network_access": true,
+  "tools": [
+    "git",
+    "gh",
+    "curl for the version-pinned arXiv PDF",
+    "Poppler pdftotext 26.05.0 for text extraction",
+    "Python 3.9.6 standard library only for the citation checker",
+    "shasum for content hashes"
+  ],
+  "started_at": "2026-08-13T00:00:00+00:00",
+  "ended_at": null
+}

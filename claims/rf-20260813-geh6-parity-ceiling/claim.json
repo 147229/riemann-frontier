@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rf-20260813-geh6-parity-ceiling",
+  "title": "GEH gives H1 <= 6, and the parity barrier blocks the linear-sieve route to H1 = 2",
+  "track": "prime-correlations",
+  "claim_type": "obstruction",
+  "status": "proposed",
+  "statement": "Fix the registered source arXiv:1407.4897v4 (Polymath8b). Theorem 1.4(xii) states that, assuming the generalized Elliott-Halberstam conjecture GEH[theta] for all 0 < theta < 1, one has H1 <= 6, where H1 := liminf_{n->inf} (p_{n+1} - p_n) and p_n is the n-th prime. The same paper's Section 8 gives an explicitly informal/heuristic parity-barrier argument that no sieve-theoretic method based only on the 'linear' distribution estimates of equations (142)-(143), i.e. control of shifted arithmetic-function sums over arithmetic progressions, can establish any bound on H1 stronger than H1 <= 6, even under GEH[theta]; in particular such a method cannot prove H1 <= 4 and cannot prove the twin-prime conjecture H1 = 2. Therefore, within this declared linear-sieve framework, H1 <= 6 is the ceiling that the route certifies, and H1 = 2 remains a distinct adjacent open problem that is neither implied by this route nor by the 5/8 - epsilon weighted-distribution theorem, whose twin-prime consequence is only an upper bound for the counting function.",
+  "assumptions": [
+    "The registered PDF arXiv:1407.4897v4 is authentic; its SHA-256 is 4085a675d4716db2b22e672d083d4e38262b88b37b8d05b06bcdceb7cb4086a7.",
+    "Section 8 of Polymath8b explicitly labels its parity-barrier discussion informal and heuristic; this claim records that status and does not elevate it to a theorem.",
+    "'Linear' refers exactly to the distribution estimates in equations (142)-(143) of Polymath8b and their weighted analogues (144)-(145), as defined in Section 8.",
+    "H1 is defined as liminf_{n->inf} (p_{n+1} - p_n), and the twin-prime conjecture is the statement H1 = 2.",
+    "The 5/8 - epsilon weighted-distribution theorem is used only through its already-registered scope audit; this claim does not re-derive it."
+  ],
+  "falsification_condition": "The claim is defeated by any one of: (a) a line-addressable sieve-theoretic argument using only the linear distribution estimates (142)-(143), and their weighted analogues, that proves H1 <= 4 or H1 = 2; (b) a registered source showing that Polymath8b Theorem 1.4(xii) does not state H1 <= 6 under GEH[theta] for all 0 < theta < 1; (c) a registered source showing that the 5/8 - epsilon weighted-distribution theorem yields a positive lower bound for the twin-prime counting function, so that its consequence is not only an upper bound.",
+  "author_run_id": "run-rf-20260813-geh6-parity-ceiling-147229",
+  "graph_node_ids": [
+    "kr-geh-gap-6",
+    "obs-sieve-parity",
+    "q-twin-primes",
+    "q-fixed-shift-correlation",
+    "kr-weighted-5-8"
+  ],
+  "source_ids": [
+    "polymath8b-2014",
+    "tao-polymath8b-summary",
+    "pascadi-2025-distribution"
+  ],
+  "dependencies": [
+    "kr-geh-gap-6",
+    "obs-sieve-parity",
+    "kr-weighted-5-8"
+  ],
+  "evidence_level": "E1",
+  "requested_next_roles": ["verifier", "falsifier"],
+  "limitations": [
+    "This is a source formalization, not an independent verification of Polymath8b's proof of Theorem 1.4(xii).",
+    "The parity barrier is a heuristic obstruction recorded as such; it is not a theorem that every conceivable method is blocked from H1 = 2.",
+    "The claim makes no statement that H1 <= 6 is the current unconditional best or that 6 is optimal under GEH across all possible methods; it only records the ceiling of the linear-sieve route described in the source.",
+    "It does not prove RH, does not improve H1, and does not imply or refute the twin-prime conjecture.",
+    "Twin primes and bounded gaps remain adjacent to RH, not components or known consequences of RH.",
+    "The included citation checker verifies transcription against the registered PDF text, not the truth of the quoted theorem."
+  ],
+  "supersedes": []
+}

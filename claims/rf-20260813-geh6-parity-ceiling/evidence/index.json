@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "rf-20260813-geh6-parity-ceiling",
+  "commands": [
+    "curl --proto '=https' --tlsv1.2 -L --fail --show-error -o polymath8b-v4.pdf https://arxiv.org/pdf/1407.4897v4",
+    "pdftotext -layout polymath8b-v4.pdf polymath8b-v4.txt",
+    "python3 code/check_parity_citations.py polymath8b-v4.txt"
+  ],
+  "inputs": [
+    {
+      "path": "https://arxiv.org/pdf/1407.4897v4",
+      "kind": "registered source polymath8b-2014",
+      "sha256": "4085a675d4716db2b22e672d083d4e38262b88b37b8d05b06bcdceb7cb4086a7",
+      "bytes": 1039724,
+      "note": "version-pinned author manuscript, 80 pages"
+    },
+    {
+      "path": "polymath8b-v4.txt",
+      "kind": "pdftotext -layout extraction",
+      "sha256": "82399146be383859ab6a0ac1ff27deb90b4202c763a9cebd79ff2a67e78c3f97",
+      "note": "extraction is environment-dependent; the PDF SHA-256 is the invariant evidence"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "code/check_parity_citations.py",
+      "sha256": "f79b90508802f1db03754d88394f5fed156b2c59b8c6ed57e4db5cdc55505bf4",
+      "description": "standard-library checker that normalizes Unicode/whitespace and asserts seven exact Polymath8b quotes"
+    },
+    {
+      "path": "citation-check stdout",
+      "sha256": "caed1fb9a5ec437bb0cb14ceabce1a17dee942a5c1eeaffc385166ce343b59fc",
+      "description": "7 of 7 required phrases present; missing list empty; ok true"
+    }
+  ],
+  "external_artifacts": [],
+  "key_results": {
+    "source": "arXiv:1407.4897v4",
+    "theorem_1_4_xii": "H1 <= 6 assuming GEH[theta] for all 0 < theta < 1",
+    "parity_status": "Section 8 explicitly informal and heuristic",
+    "parity_ceiling": "no sieve-theoretic method using only (142)-(143) can exceed H1 <= 6, so H1 <= 4 and H1 = 2 are blocked",
+    "escape_hatch": "bilinear input beyond the linear axioms",
+    "citation_check": "7/7 phrases matched against the pdftotext extraction"
+  },
+  "environment": {
+    "python": "3.9.6",
+    "pdftotext": "Poppler 26.05.0",
+    "platform": "macOS arm64",
+    "note": "the checker uses only the Python standard library and depends only on the extracted text"
+  },
+  "deterministic": true,
+  "random_seeds": [],
+  "known_gaps": [
+    "This records the source's words and logical scope; it does not verify the analytic proof of Theorem 1.4(xii).",
+    "The parity barrier is a heuristic, and the source says so; this claim must not be read as a universal method-independent obstruction theorem.",
+    "No bilinear or non-sieve route is ruled out; the source explicitly names bilinear input as a possible escape.",
+    "No primary literature search beyond the already-registered sources was performed in this run, so no unqualified current-best claim is made."
+  ]
+}
