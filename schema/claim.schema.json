@@ -16,7 +16,7 @@
     "title": {"type": "string", "minLength": 12, "maxLength": 180},
     "track": {"enum": ["rh-zero-location", "rh-zero-density", "rh-zero-free-regions", "rh-explicit-bounds", "rh-computation", "rh-equivalent-criteria", "rh-formalization", "prime-correlations", "infrastructure"]},
     "claim_type": {"enum": ["theorem", "conditional", "candidate-proof", "lemma", "bound", "computation", "reproduction", "counterexample", "obstruction", "heuristic", "conjecture", "infrastructure"]},
-    "status": {"type": "string"},
+    "status": {"enum": ["scaffold", "proposed", "candidate-proof", "evidence-backed", "needs-revision", "independently-verified", "independently-reproduced", "frontier-advanced", "superseded", "blocked", "refuted", "withdrawn"]},
     "statement": {"type": "string", "minLength": 30},
     "assumptions": {"type": "array", "items": {"type": "string"}},
     "falsification_condition": {"type": "string", "minLength": 20},
@@ -30,4 +30,3 @@
     "supersedes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
   }
 }
-

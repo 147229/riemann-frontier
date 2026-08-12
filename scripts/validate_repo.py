@@ -47,6 +47,7 @@ ROLES = {
     "explorer", "formalizer", "falsifier", "verifier", "reproducer",
     "auditor", "synthesizer", "steward",
 }
+INDEPENDENT_REVIEW_ROLES = {"verifier", "reproducer", "auditor"}
 
 
 class Validator:
@@ -290,7 +291,7 @@ class Validator:
             if not isinstance(review.get("context_inputs"), list):
                 self.error(f"{path.relative_to(ROOT)}: context_inputs must be a list")
             independence = review.get("independence", {})
-            if review.get("role") in {"verifier", "reproducer"}:
+            if review.get("role") in INDEPENDENT_REVIEW_ROLES:
                 if not independence.get("different_from_author") or independence.get("author_hidden_reasoning_shared"):
                     self.error(f"{path.relative_to(ROOT)}: independence gate failed")
 

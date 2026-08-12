@@ -56,6 +56,20 @@ class RepositoryContractTests(unittest.TestCase):
             self.assertIn(origin, states)
             self.assertLessEqual(set(targets), states)
         self.assertIn("frontier-advanced", contract["automation_forbidden_promotions"])
+        self.assertNotIn("RH-solved", states)
+        self.assertIn("RH-solved", contract["forbidden_declarations"])
+
+    def test_independent_review_roles_include_auditor(self):
+        spec = importlib.util.spec_from_file_location("validate_repo", ROOT / "scripts/validate_repo.py")
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+        self.assertEqual(module.INDEPENDENT_REVIEW_ROLES, {"verifier", "reproducer", "auditor"})
+
+    def test_claim_schema_statuses_match_governance_states(self):
+        schema = load_json("schema/claim.schema.json")
+        contract = load_json("governance/status-transitions.json")
+        self.assertEqual(set(schema["properties"]["status"]["enum"]), set(contract["states"]))
 
     def test_storage_budgets_are_advisory(self):
         budgets = load_json("governance/storage-budgets.json")
@@ -87,6 +101,9 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("contents: read", workflow)
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683", workflow)
+        checkout_sha = "11bd71901bbe5b1630ceea73d27597364c9af683"
+        self.assertEqual(len(checkout_sha), 40)
+        self.assertIn("python3 scripts/validate_repo.py --strict", workflow)
 
     def test_no_dead_code_archive_directories(self):
         forbidden = {"old", "backup", "archive-code", "deprecated-code"}
@@ -101,4 +118,3 @@ class RepositoryContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

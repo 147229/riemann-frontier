@@ -40,5 +40,8 @@
       "exact reviewed commit SHA"
     ]
   },
-  "automation_forbidden_promotions": ["frontier-advanced", "RH-solved"]
+  "automation_forbidden_promotions": ["frontier-advanced"],
+  "forbidden_declarations": [
+    "RH-solved"
+  ]
 }
