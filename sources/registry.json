@@ -85,6 +85,64 @@
       "kind": "author-manuscript",
       "supports": ["weighted-level-66-over-107", "twin-prime-upper-bounds"],
       "version_note": "arXiv:2309.08522; scope is weighted distribution, not an automatic improvement of H_1"
+    },
+    {
+      "id": "flint-acb-dirichlet-docs",
+      "title": "FLINT documentation: acb_dirichlet module",
+      "authors": ["FLINT development team"],
+      "url": "https://flintlib.org/doc/acb_dirichlet.html",
+      "kind": "official-software-documentation",
+      "supports": ["zeta-nzeros-semantics", "turing-method-implementation"],
+      "version_note": "official FLINT documentation page retrieved 2026-08-12; defines acb_dirichlet_zeta_nzeros as the count of zeros with 0 < Im(s) <= t with multiplicity, computed by Turing's method"
+    },
+    {
+      "id": "turing-1953-zeta-calculations",
+      "title": "Some Calculations of the Riemann Zeta-Function",
+      "authors": ["A. M. Turing"],
+      "url": "https://doi.org/10.1112/plms/s3-3.1.99",
+      "doi": "10.1112/plms/s3-3.1.99",
+      "kind": "peer-reviewed-paper",
+      "supports": ["turing-method-original"],
+      "version_note": "Proc. London Math. Soc. s3-3 (1953) 99-117; metadata retrieved 2026-08-12 by Crossref content negotiation because the publisher page rejects direct fetches"
+    },
+    {
+      "id": "trudgian-2011-turing-improvements",
+      "title": "Improvements to Turing's method",
+      "authors": ["T. S. Trudgian"],
+      "url": "https://doi.org/10.1090/S0025-5718-2011-02470-1",
+      "doi": "10.1090/S0025-5718-2011-02470-1",
+      "kind": "peer-reviewed-paper",
+      "supports": ["turing-method-bound"],
+      "version_note": "Math. Comp. 80 (2011) 2259-2279; metadata retrieved 2026-08-12 by Crossref content negotiation; cited by FLINT as [Tru2011]"
+    },
+    {
+      "id": "arias-de-reyna-2012-zeta-programs",
+      "title": "Programs for Riemann's zeta function",
+      "authors": ["J. Arias de Reyna"],
+      "url": "https://ir.cwi.nl/pub/19724",
+      "kind": "author-manuscript",
+      "supports": ["mpmath-turing-implementation", "shared-provenance-of-counting-code"],
+      "version_note": "in Leven met getallen (liber amicorum H. te Riele), CWI (2012) 102-112; repository page retrieved 2026-08-12; cited by FLINT as [Ari2012], the algorithmic ancestor of Arb zero counting"
+    },
+    {
+      "id": "platt-2017-isolating-zeros",
+      "title": "Isolating some non-trivial zeros of zeta",
+      "authors": ["D. J. Platt"],
+      "url": "https://doi.org/10.1090/mcom/3198",
+      "doi": "10.1090/mcom/3198",
+      "kind": "peer-reviewed-paper",
+      "supports": ["rigorous-zero-verification", "independent-counting-implementation"],
+      "version_note": "Math. Comp. 86 (2017) 2449-2467; metadata retrieved 2026-08-12 by Crossref content negotiation"
+    },
+    {
+      "id": "platt-trudgian-2021-rh-height",
+      "title": "The Riemann hypothesis is true up to 3*10^12",
+      "authors": ["D. Platt", "T. Trudgian"],
+      "url": "https://doi.org/10.1112/blms.12460",
+      "doi": "10.1112/blms.12460",
+      "kind": "peer-reviewed-paper",
+      "supports": ["published-rigorous-verification-height"],
+      "version_note": "Bull. London Math. Soc. 53 (2021) 792-797; metadata retrieved 2026-08-12 by Crossref; preprint arXiv:2004.09765v1 dated 2020-04-21"
     }
   ]
 }

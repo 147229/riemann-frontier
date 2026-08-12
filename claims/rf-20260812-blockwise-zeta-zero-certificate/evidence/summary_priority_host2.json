@@ -1,0 +1,13 @@
+{
+  "problems": [],
+  "summary": {
+    "aggregate_digest": "sha256:51ea54622041ff74f1bdb18942f2bc5165292dce9a9547f81553cc04c4482567",
+    "block_cpu_seconds_max": 19.521,
+    "block_cpu_seconds_total": 703.582,
+    "blocks": 100,
+    "hardy_z_evaluations": 849268,
+    "n_t_max": 138069,
+    "t_max": 100000,
+    "zeros_certified_on_line_and_simple": 138069
+  }
+}

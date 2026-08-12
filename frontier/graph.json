@@ -13,7 +13,8 @@
     {"id": "obs-sieve-parity", "type": "obstruction", "title": "Parity barrier in sieve methods", "status": "active", "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"]},
     {"id": "kr-function-field-twins", "type": "known-result", "title": "Quantitative twin-prime analogue over selected function fields", "status": "established", "source_ids": ["sawin-shusterman-2022"]},
     {"id": "kr-weighted-66-107", "type": "known-result", "title": "Triply well-factorable distribution level 66/107", "status": "established", "source_ids": ["lichtman-2023-distribution"]},
-    {"id": "exp-reproduce-246", "type": "experiment", "title": "Reproduce the certified optimization layer behind 246", "status": "proposed", "source_ids": ["polymath8b-2014"]}
+    {"id": "exp-reproduce-246", "type": "experiment", "title": "Reproduce the certified optimization layer behind 246", "status": "proposed", "source_ids": ["polymath8b-2014"]},
+    {"id": "comp-blockwise-zeros-1e5", "type": "computation", "title": "Block-decomposed certificate that all zeros to height 1e5 are simple and on the line", "status": "evidence-backed", "source_ids": ["flint-acb-dirichlet-docs", "turing-1953-zeta-calculations", "platt-trudgian-2021-rh-height"]}
   ],
   "edges": [
     {"from": "goal-rh-frontier", "to": "q-rh-zero-location", "type": "decomposes-into", "evidence": ["governance/root-goal.json"]},
@@ -27,6 +28,8 @@
     {"from": "q-twin-primes", "to": "obs-sieve-parity", "type": "blocked-by", "evidence": ["tao-polymath8b-summary"]},
     {"from": "kr-function-field-twins", "to": "obs-sieve-parity", "type": "adjacent-to", "evidence": ["sawin-shusterman-2022"]},
     {"from": "kr-weighted-66-107", "to": "q-fixed-shift-correlation", "type": "adjacent-to", "evidence": ["lichtman-2023-distribution"]},
-    {"from": "exp-reproduce-246", "to": "kr-gap-246", "type": "depends-on", "evidence": ["polymath8b-2014"]}
+    {"from": "exp-reproduce-246", "to": "kr-gap-246", "type": "depends-on", "evidence": ["polymath8b-2014"]},
+    {"from": "comp-blockwise-zeros-1e5", "to": "q-rh-zero-location", "type": "verifies-finite-range", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]},
+    {"from": "comp-blockwise-zeros-1e5", "to": "track-rh-computation", "type": "depends-on", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]}
   ]
 }

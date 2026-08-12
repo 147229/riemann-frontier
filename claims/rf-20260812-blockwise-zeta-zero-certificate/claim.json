@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rf-20260812-blockwise-zeta-zero-certificate",
+  "title": "Block-decomposed rigorous certificate for zeta zeros up to height 100000",
+  "track": "rh-computation",
+  "claim_type": "computation",
+  "status": "evidence-backed",
+  "statement": "Let N(t) be the number of zeros of the Riemann zeta function with 0 < Im(s) <= t, counted with multiplicity. Using Arb ball arithmetic through python-flint 0.9.0, this claim records that N(100000) = 138069 and that every zero of zeta(s) with 0 < Im(s) <= 100000 is simple and has real part exactly 1/2. The evidence is a tiling of (0, 100000] by 100 blocks of height 1000. Each block (a, a+1000] is certified in isolation by equating the Turing-method count N(a+1000) - N(a) with the number of certified sign changes of Hardy's function Z on that interval, where a certified sign change means two dyadic sample points whose Arb enclosures of Z exclude zero and have opposite signs. Block certificates compose by adjacency and count-chaining only. The claim covers exactly the height range (0, 100000]; it asserts nothing about Im(s) > 100000 and is not evidence for the Riemann Hypothesis as a universal statement.",
+  "assumptions": [
+    "Arb ball arithmetic returns valid enclosures: every returned ball contains the true value. This is a software-trust assumption declared, not verified, by this claim.",
+    "arb.zeta_nzeros implements Turing's method correctly and unconditionally, with the semantics stated in the FLINT acb_dirichlet documentation.",
+    "Standard analysis only: Z is real-analytic and real-valued on the real line, Z(t) = 0 exactly when zeta(1/2 + it) = 0, and the intermediate value theorem applies to certified opposite signs."
+  ],
+  "falsification_condition": "The claim is defeated by any one of the following: (a) an independent rigorous count of zeros with a < Im(s) <= b that differs from delta_n for some block in evidence/blocks.csv; (b) a recomputation with valid enclosures showing that a recorded sign-change bracket has no sign change; (c) a zero of zeta(s) with 0 < Im(s) <= 100000 and Re(s) != 1/2, or a multiple zero in that range; (d) an independent implementation returning N(100000) != 138069.",
+  "author_run_id": "run-rf-20260812-blockwise-zeta-zero-certificate-147229",
+  "graph_node_ids": ["comp-blockwise-zeros-1e5", "track-rh-computation", "q-rh-zero-location"],
+  "source_ids": [
+    "flint-acb-dirichlet-docs",
+    "turing-1953-zeta-calculations",
+    "trudgian-2011-turing-improvements",
+    "arias-de-reyna-2012-zeta-programs",
+    "platt-2017-isolating-zeros",
+    "platt-trudgian-2021-rh-height"
+  ],
+  "dependencies": [
+    "flint-acb-dirichlet-docs",
+    "turing-1953-zeta-calculations",
+    "trudgian-2011-turing-improvements",
+    "arias-de-reyna-2012-zeta-programs"
+  ],
+  "evidence_level": "E2",
+  "requested_next_roles": ["reproducer", "verifier", "falsifier"],
+  "limitations": [
+    "Finite range only. Nothing is certified for Im(s) > 100000, and no finite range is evidence for the Riemann Hypothesis as a universal statement.",
+    "This is not a frontier advance. The range is far below the published rigorous verification to height 3*10^12 by Platt and Trudgian, and the claim does not improve any known bound.",
+    "The counting path rests on a single implementation. Arb's zero counting descends algorithmically from Arias de Reyna's mpmath implementation, so mpmath is not an independent oracle for N(t); an independent reproducer must use a different counting method.",
+    "The two paths share one library. Path A and Path B are algorithmically distinct but both evaluate zeta through the same Arb code, so a defect in Arb's zeta could affect both.",
+    "The internal check that the imaginary part of the computed Z encloses zero is a gross-error guard only. It passes for any valid enclosure and is not evidence of correctness.",
+    "Sign changes bracket zeros in intervals. No zero ordinate is claimed to any stated accuracy, and no zero is separated from its neighbours beyond the recorded brackets.",
+    "Evidence level E2. Only the authoring run has executed this; the cross-host repeat was run by the same actor and is a determinism check, not an independent reproduction.",
+    "Reported wall-clock seconds were measured under 8-way and 4-way contention and are load figures, not clean single-process timings."
+  ],
+  "supersedes": []
+}
