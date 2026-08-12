@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "retrieved_at": "2026-08-12",
+  "sources": [
+    {
+      "id": "clay-rh-overview",
+      "title": "Riemann Hypothesis",
+      "authors": ["Clay Mathematics Institute"],
+      "url": "https://www.claymath.org/millennium/Riemann-Hypothesis/",
+      "kind": "official-problem-overview",
+      "supports": ["rh-open", "rh-statement", "rh-prime-fluctuation-context"],
+      "version_note": "live institutional page retrieved 2026-08-12"
+    },
+    {
+      "id": "bombieri-official-rh",
+      "title": "Problems of the Millennium: The Riemann Hypothesis",
+      "authors": ["Enrico Bombieri"],
+      "url": "https://www.claymath.org/wp-content/uploads/2022/05/riemann.pdf",
+      "kind": "official-problem-description",
+      "supports": ["rh-equivalent-prime-error"],
+      "version_note": "Clay-hosted official problem description"
+    },
+    {
+      "id": "zhang-2014-bounded-gaps",
+      "title": "Bounded gaps between primes",
+      "authors": ["Yitang Zhang"],
+      "url": "https://annals.math.princeton.edu/2014/179-3/p07",
+      "doi": "10.4007/annals.2014.179.3.7",
+      "kind": "peer-reviewed-paper",
+      "supports": ["bounded-gaps-finite-H"],
+      "version_note": "Annals of Mathematics 179 (2014)"
+    },
+    {
+      "id": "maynard-2015-small-gaps",
+      "title": "Small gaps between primes",
+      "authors": ["James Maynard"],
+      "url": "https://annals.math.princeton.edu/2015/181-1/p07",
+      "doi": "10.4007/annals.2015.181.1.7",
+      "kind": "peer-reviewed-paper",
+      "supports": ["maynard-sieve", "bounded-gaps-600", "eh-bound-12"],
+      "version_note": "Annals of Mathematics 181 (2015)"
+    },
+    {
+      "id": "polymath8b-2014",
+      "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+      "authors": ["D. H. J. Polymath"],
+      "url": "https://arxiv.org/abs/1407.4897",
+      "kind": "author-manuscript",
+      "supports": ["bounded-gap-246", "geh-bound-6", "sieve-parity-limit"],
+      "version_note": "arXiv:1407.4897; verify latest version before changing baseline"
+    },
+    {
+      "id": "polymath8-retrospective",
+      "title": "The bounded gaps between primes Polymath project: a retrospective",
+      "authors": ["D. H. J. Polymath"],
+      "url": "https://arxiv.org/abs/1409.8361",
+      "kind": "author-manuscript",
+      "supports": ["bounded-gap-246", "history-of-record"],
+      "version_note": "arXiv:1409.8361"
+    },
+    {
+      "id": "tao-polymath8b-summary",
+      "title": "Variants of the Selberg sieve, and bounded intervals containing many primes",
+      "authors": ["Terence Tao"],
+      "url": "https://terrytao.wordpress.com/2014/07/20/variants-of-the-selberg-sieve-and-bounded-intervals-containing-many-primes/",
+      "kind": "author-exposition",
+      "supports": ["bounded-gap-246", "geh-bound-6", "parity-obstruction"],
+      "version_note": "author exposition dated 2014-07-20"
+    },
+    {
+      "id": "sawin-shusterman-2022",
+      "title": "On the Chowla and twin primes conjectures over F_q[T]",
+      "authors": ["Will Sawin", "Mark Shusterman"],
+      "url": "https://annals.math.princeton.edu/2022/196-2/p01",
+      "doi": "10.4007/annals.2022.196.2.1",
+      "kind": "peer-reviewed-paper",
+      "supports": ["function-field-twin-primes", "function-field-parity-barrier"],
+      "version_note": "Annals of Mathematics 196 (2022)"
+    },
+    {
+      "id": "lichtman-2023-distribution",
+      "title": "Primes in arithmetic progressions to large moduli, and Goldbach beyond the square-root barrier",
+      "authors": ["Jared Duker Lichtman"],
+      "url": "https://arxiv.org/abs/2309.08522",
+      "kind": "author-manuscript",
+      "supports": ["weighted-level-66-over-107", "twin-prime-upper-bounds"],
+      "version_note": "arXiv:2309.08522; scope is weighted distribution, not an automatic improvement of H_1"
+    }
+  ]
+}
+

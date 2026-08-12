@@ -1,0 +1,30 @@
+name: Falsification or counterexample
+description: Attack an existing claim with reproducible evidence
+title: "[falsify] "
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Claim ID and exact commit
+    validations:
+      required: true
+  - type: textarea
+    id: attack
+    attributes:
+      label: Attack or counterexample
+      description: Identify the exact step, assumption, input, or range affected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction procedure and evidence hashes
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope of refutation
+      description: Does this refute the whole claim or only one route/range?
+    validations:
+      required: true

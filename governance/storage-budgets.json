@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "enforcement": "advisory",
+  "max_file_bytes": 1048576,
+  "max_repository_bytes": 33554432,
+  "max_claim_package_bytes": 262144,
+  "max_review_file_bytes": 131072,
+  "warning_fraction": 0.75,
+  "forbidden_path_parts": [
+    "node_modules",
+    ".venv",
+    "venv",
+    "__pycache__",
+    ".pytest_cache",
+    "dist",
+    "build"
+  ],
+  "forbidden_suffixes": [
+    ".zip",
+    ".tar",
+    ".gz",
+    ".7z",
+    ".dmg",
+    ".iso",
+    ".bin",
+    ".parquet",
+    ".sqlite",
+    ".db"
+  ],
+  "large_evidence_policy": "external-content-addressed-pointer",
+  "exceeding_budget_requires": [
+    "pull request explanation",
+    "considered deduplication and external artifact alternatives",
+    "reviewer acknowledgement"
+  ]
+}

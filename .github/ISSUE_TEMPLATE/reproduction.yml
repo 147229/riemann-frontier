@@ -1,0 +1,29 @@
+name: Independent reproduction
+description: Re-run a claim from declared public inputs in a clean environment
+title: "[reproduce] "
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Claim ID and exact commit
+    validations:
+      required: true
+  - type: textarea
+    id: independence
+    attributes:
+      label: Independence declaration
+      description: State clean checkout, context received, and whether hidden author reasoning was shared.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment, versions, commands, seeds, and resource bounds
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Observed result and artifact hashes
+    validations:
+      required: true

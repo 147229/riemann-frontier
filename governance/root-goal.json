@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "id": "goal-rh-frontier",
+  "statement": "Make rigorously checkable progress toward understanding or proving the classical Riemann Hypothesis while preserving precise adjacent results and failed routes.",
+  "owner_role": "human-steward",
+  "non_goals": [
+    "maximize claim count",
+    "select a winning proposal",
+    "treat model consensus as proof",
+    "treat finite computation as a universal proof",
+    "silently replace RH with an easier proxy metric"
+  ],
+  "rule_change_requires": [
+    "dedicated policy pull request",
+    "CODEOWNER review",
+    "human steward decision record"
+  ]
+}
+

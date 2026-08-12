@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/riemann-frontier/artifact-pointer.schema.json",
+  "title": "External content-addressed research artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "url", "sha256", "bytes", "media_type", "license", "producer_commit", "verification"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "url": {"type": "string", "format": "uri"},
+    "mirror_urls": {"type": "array", "items": {"type": "string", "format": "uri"}, "uniqueItems": true},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "bytes": {"type": "integer", "minimum": 1},
+    "media_type": {"type": "string"},
+    "license": {"type": "string"},
+    "producer_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "verification": {"type": "string", "minLength": 20},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}
+

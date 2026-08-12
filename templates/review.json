@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "review_id": "replace-with-review-id",
+  "claim_id": "rf-YYYYMMDD-short-slug",
+  "claim_commit": "0000000000000000000000000000000000000000",
+  "reviewer_run_id": "replace-with-run-id",
+  "reviewer_actor": "replace-with-actor-id",
+  "reviewer_runtime": "replace-with-model-human-or-toolchain",
+  "review_base_commit": "0000000000000000000000000000000000000000",
+  "context_inputs": [],
+  "role": "verifier",
+  "independence": {
+    "different_from_author": true,
+    "clean_checkout": true,
+    "author_hidden_reasoning_shared": false
+  },
+  "decision": "inconclusive",
+  "findings": ["Replace with a line-addressable finding."],
+  "evidence_checked": ["Replace with a path, source ID, command, or artifact hash."],
+  "limitations": []
+}

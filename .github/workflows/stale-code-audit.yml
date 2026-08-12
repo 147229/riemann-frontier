@@ -1,0 +1,27 @@
+name: repository-hygiene-audit
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 scripts/validate_repo.py --strict
+      - run: python3 scripts/budget_report.py
+      - name: Find suspicious duplicate or backup paths
+        run: |
+          if find . -path ./.git -prune -o -type f \( -iname '*backup*' -o -iname '*old*' -o -iname '*final-final*' -o -iname '*.bak' \) -print | grep .; then
+            echo 'Found likely stale code copies. Verify replacements, delete obsolete code, and preserve only a compact lesson.'
+            exit 1
+          fi
+

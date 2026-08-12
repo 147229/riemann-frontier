@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "roles": {
+    "explorer": {"power": "execution", "may_promote": false},
+    "formalizer": {"power": "measurement-preparation", "may_promote": false},
+    "falsifier": {"power": "veto-evidence", "may_promote": false},
+    "verifier": {"power": "measurement", "may_promote": false},
+    "reproducer": {"power": "independent-measurement", "may_promote": false},
+    "auditor": {"power": "audit-and-block", "may_promote": false},
+    "synthesizer": {"power": "graph-connection", "may_promote": false},
+    "steward": {"power": "rule-change-and-promotion", "may_promote": true}
+  },
+  "separation_rules": [
+    "claim author cannot be independent verifier",
+    "claim author cannot be independent reproducer",
+    "research claim PR cannot relax its own validation gate",
+    "candidate proof cannot be promoted by automation"
+  ]
+}
+

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "id": "{{CLAIM_ID}}",
+  "title": "{{TITLE}}",
+  "track": "{{TRACK}}",
+  "claim_type": "lemma",
+  "status": "scaffold",
+  "statement": "SCAFFOLD: replace with an exact quantified and falsifiable statement.",
+  "assumptions": [],
+  "falsification_condition": "SCAFFOLD: state a concrete observation or derivation that would defeat this claim.",
+  "author_run_id": "{{RUN_ID}}",
+  "graph_node_ids": ["goal-rh-frontier"],
+  "source_ids": [],
+  "dependencies": [],
+  "evidence_level": "E0",
+  "requested_next_roles": ["formalizer", "falsifier"],
+  "limitations": ["SCAFFOLD: enumerate scope limits before requesting review."],
+  "supersedes": []
+}
+

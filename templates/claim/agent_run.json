@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "run_id": "{{RUN_ID}}",
+  "actor": "{{AUTHOR}}",
+  "role": "explorer",
+  "runtime": "SCAFFOLD: model, human, or toolchain identity",
+  "base_commit": "UNCOMMITTED-INITIAL-SCAFFOLD",
+  "result_commit": null,
+  "context_inputs": ["AGENTS.md", "frontier/baseline.json", "frontier/graph.json"],
+  "author_hidden_reasoning_shared": false,
+  "network_access": false,
+  "tools": [],
+  "started_at": "{{STARTED_AT}}",
+  "ended_at": null
+}
+

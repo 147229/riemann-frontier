@@ -1,0 +1,47 @@
+name: Research claim
+description: Propose one precise, falsifiable addition to the research graph
+title: "[claim] "
+body:
+  - type: markdown
+    attributes:
+      value: Search existing nodes, claims, Issues, and PRs first. This project expands a frontier; it does not rank proposals.
+  - type: input
+    id: boundary
+    attributes:
+      label: Existing boundary or graph node
+      description: Give the node ID, claim ID, or sourced baseline.
+    validations:
+      required: true
+  - type: textarea
+    id: statement
+    attributes:
+      label: Exact statement
+      description: Include domains, quantifiers, assumptions, and exceptions.
+    validations:
+      required: true
+  - type: textarea
+    id: falsification
+    attributes:
+      label: Falsification condition
+      description: What concrete result would defeat this claim?
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Primary role
+      options: [explorer, formalizer, falsifier, verifier, reproducer, auditor, synthesizer]
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Primary sources and dependencies
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: What this would not establish
+    validations:
+      required: true

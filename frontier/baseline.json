@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-08-12",
+  "refresh_required": true,
+  "baselines": [
+    {
+      "id": "rh-open",
+      "statement": "The classical Riemann Hypothesis remains open: all nontrivial zeros of the Riemann zeta function are conjectured to have real part 1/2.",
+      "classification": "open-problem",
+      "source_ids": ["clay-rh-overview", "bombieri-official-rh"]
+    },
+    {
+      "id": "rh-prime-error",
+      "statement": "RH is equivalent to a square-root-scale error term for prime counting of the form pi(x) = Li(x) + O(sqrt(x) log x).",
+      "classification": "equivalent-criterion-summary",
+      "source_ids": ["bombieri-official-rh"]
+    },
+    {
+      "id": "bounded-gap-246",
+      "statement": "The encoded current unconditional small-gap baseline is H_1 <= 246.",
+      "classification": "theorem-baseline",
+      "source_ids": ["polymath8b-2014", "polymath8-retrospective"],
+      "scope_warning": "This is adjacent to RH and does not imply twin primes. Refresh the literature before claiming it remains current."
+    },
+    {
+      "id": "geh-gap-6",
+      "statement": "Under the generalized Elliott-Halberstam conjecture, the encoded sieve baseline is H_1 <= 6.",
+      "classification": "conditional-result",
+      "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"],
+      "scope_warning": "The same sieve framework does not reach H_1 = 2 because of the parity obstruction."
+    },
+    {
+      "id": "weighted-distribution-66-107",
+      "statement": "A triply well-factorable weighted setting reaches level of distribution 66/107 for primes.",
+      "classification": "theorem-baseline",
+      "source_ids": ["lichtman-2023-distribution"],
+      "scope_warning": "Do not substitute this weighted estimate into bounded-gap machinery without checking every compatibility hypothesis."
+    }
+  ]
+}
+

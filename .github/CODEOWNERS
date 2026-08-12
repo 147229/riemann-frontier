@@ -1,0 +1,10 @@
+# Human stewards own policy and trusted automation boundaries.
+/AGENTS.md @147228
+/CLAUDE.md @147228
+/.github/ @147228
+/governance/ @147228
+/schema/ @147228
+/scripts/validate_repo.py @147228
+/frontier/baseline.json @147228
+/decisions/ @147228
+

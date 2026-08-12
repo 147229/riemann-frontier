@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/riemann-frontier/claim.schema.json",
+  "title": "Riemann Frontier claim",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "title", "track", "claim_type", "status",
+    "statement", "assumptions", "falsification_condition", "author_run_id",
+    "graph_node_ids", "source_ids", "dependencies", "evidence_level",
+    "requested_next_roles", "limitations"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^rf-[0-9]{8}-[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 12, "maxLength": 180},
+    "track": {"enum": ["rh-zero-location", "rh-zero-density", "rh-zero-free-regions", "rh-explicit-bounds", "rh-computation", "rh-equivalent-criteria", "rh-formalization", "prime-correlations", "infrastructure"]},
+    "claim_type": {"enum": ["theorem", "conditional", "candidate-proof", "lemma", "bound", "computation", "reproduction", "counterexample", "obstruction", "heuristic", "conjecture", "infrastructure"]},
+    "status": {"type": "string"},
+    "statement": {"type": "string", "minLength": 30},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "falsification_condition": {"type": "string", "minLength": 20},
+    "author_run_id": {"type": "string", "minLength": 3},
+    "graph_node_ids": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+    "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "dependencies": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "evidence_level": {"enum": ["E0", "E1", "E2", "E3", "E4", "E5"]},
+    "requested_next_roles": {"type": "array", "items": {"enum": ["explorer", "formalizer", "falsifier", "verifier", "reproducer", "auditor", "synthesizer", "steward"]}, "uniqueItems": true},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "supersedes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+  }
+}
+

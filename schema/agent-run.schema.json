@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/riemann-frontier/agent-run.schema.json",
+  "title": "Agent or human research run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "actor", "role", "runtime", "base_commit", "context_inputs", "author_hidden_reasoning_shared", "network_access", "tools", "started_at"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "run_id": {"type": "string", "minLength": 3},
+    "actor": {"type": "string", "minLength": 1},
+    "role": {"enum": ["explorer", "formalizer", "falsifier", "verifier", "reproducer", "auditor", "synthesizer", "steward"]},
+    "runtime": {"type": "string", "minLength": 2},
+    "base_commit": {"type": "string", "pattern": "^([a-f0-9]{40}|UNCOMMITTED-INITIAL-SCAFFOLD)$"},
+    "result_commit": {"type": ["string", "null"]},
+    "context_inputs": {"type": "array", "items": {"type": "string"}},
+    "author_hidden_reasoning_shared": {"type": "boolean"},
+    "network_access": {"type": "boolean"},
+    "tools": {"type": "array", "items": {"type": "string"}},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": ["string", "null"]}
+  }
+}
+

@@ -1,0 +1,322 @@
+#!/usr/bin/env python3
+"""Deterministic repository contract checks with no third-party dependencies."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+CLAIM_RE = re.compile(r"^rf-[0-9]{8}-[a-z0-9-]+$")
+ALLOWED_NODE_TYPES = {
+    "root-goal", "question", "known-result", "candidate-claim", "lemma",
+    "method", "obstruction", "experiment", "computation", "counterexample",
+    "source", "decision",
+}
+ALLOWED_EDGE_TYPES = {
+    "decomposes-into", "depends-on", "supports", "extends", "narrows",
+    "verifies-finite-range", "reproduces", "contradicts", "refutes",
+    "blocked-by", "conditional-on", "equivalent-to", "adjacent-to", "distinguishes-from",
+    "supersedes",
+}
+REQUIRED_CLAIM_FILES = {
+    "claim.json", "README.md", "agent_run.json", "evidence/index.json",
+    "reproduction/README.md",
+}
+REQUIRED_CLAIM_KEYS = {
+    "schema_version", "id", "title", "track", "claim_type", "status",
+    "statement", "assumptions", "falsification_condition", "author_run_id",
+    "graph_node_ids", "source_ids", "dependencies", "evidence_level",
+    "requested_next_roles", "limitations",
+}
+TRACKS = {
+    "rh-zero-location", "rh-zero-density", "rh-zero-free-regions",
+    "rh-explicit-bounds", "rh-computation", "rh-equivalent-criteria",
+    "rh-formalization", "prime-correlations", "infrastructure",
+}
+CLAIM_TYPES = {
+    "theorem", "conditional", "candidate-proof", "lemma", "bound",
+    "computation", "reproduction", "counterexample", "obstruction",
+    "heuristic", "conjecture", "infrastructure",
+}
+ROLES = {
+    "explorer", "formalizer", "falsifier", "verifier", "reproducer",
+    "auditor", "synthesizer", "steward",
+}
+
+
+class Validator:
+    def __init__(self, strict: bool):
+        self.strict = strict
+        self.errors: list[str] = []
+        self.warnings: list[str] = []
+
+    def error(self, message: str) -> None:
+        self.errors.append(message)
+
+    def warning(self, message: str) -> None:
+        self.warnings.append(message)
+
+    def load(self, relative: str) -> Any:
+        path = ROOT / relative
+        try:
+            return json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            self.error(f"{relative}: cannot load JSON: {exc}")
+            return {}
+
+    def validate_all_json(self) -> None:
+        for path in ROOT.rglob("*.json"):
+            if ".git" in path.parts:
+                continue
+            try:
+                json.loads(path.read_text(encoding="utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+                self.error(f"{path.relative_to(ROOT)}: invalid JSON: {exc}")
+
+    def validate_storage(self) -> None:
+        budget = self.load("governance/storage-budgets.json")
+        if not budget:
+            return
+        total = 0
+        claim_totals: dict[str, int] = {}
+        for path in ROOT.rglob("*"):
+            if not path.is_file() or ".git" in path.parts:
+                continue
+            relative = path.relative_to(ROOT)
+            size = path.stat().st_size
+            total += size
+            if size > budget["max_file_bytes"]:
+                self.warning(f"{relative}: {size} bytes exceeds advisory max_file_bytes")
+            if any(part in budget["forbidden_path_parts"] for part in relative.parts):
+                self.warning(f"{relative}: generated/dependency path should normally stay out of Git")
+            if relative.suffix.lower() in budget["forbidden_suffixes"]:
+                self.warning(f"{relative}: large/binary suffix; consider an artifact pointer")
+            if len(relative.parts) >= 2 and relative.parts[0] == "claims":
+                claim_totals[relative.parts[1]] = claim_totals.get(relative.parts[1], 0) + size
+            if relative.parts and relative.parts[0] == "reviews" and size > budget["max_review_file_bytes"]:
+                self.warning(f"{relative}: review exceeds advisory max_review_file_bytes")
+        if total > budget["max_repository_bytes"]:
+            self.warning(f"repository payload {total} exceeds advisory {budget['max_repository_bytes']} bytes")
+        elif total >= budget["max_repository_bytes"] * budget["warning_fraction"]:
+            self.warning("repository payload crossed archival review threshold")
+        for claim_id, size in claim_totals.items():
+            if claim_id != "README.md" and size > budget["max_claim_package_bytes"]:
+                self.warning(f"claims/{claim_id}: package size {size} exceeds advisory budget")
+
+    def source_ids(self) -> set[str]:
+        registry = self.load("sources/registry.json")
+        seen: set[str] = set()
+        seen_urls: set[str] = set()
+        for source in registry.get("sources", []):
+            source_id = source.get("id")
+            if not source_id or source_id in seen:
+                self.error(f"sources/registry.json: missing or duplicate source id {source_id!r}")
+            seen.add(source_id)
+            if not str(source.get("url", "")).startswith(("https://", "http://")):
+                self.error(f"source {source_id}: URL must be http(s)")
+            if source.get("url") in seen_urls:
+                self.error(f"source {source_id}: duplicate URL; register a source once")
+            seen_urls.add(source.get("url"))
+            if not source.get("version_note"):
+                self.error(f"source {source_id}: version_note required")
+        return seen
+
+    def validate_statuses(self) -> set[str]:
+        transitions = self.load("governance/status-transitions.json")
+        states = set(transitions.get("states", []))
+        if transitions.get("initial") not in states:
+            self.error("status-transitions: initial state is not declared")
+        for origin, targets in transitions.get("transitions", {}).items():
+            if origin not in states:
+                self.error(f"status-transitions: undeclared origin {origin}")
+            for target in targets:
+                if target not in states:
+                    self.error(f"status-transitions: undeclared target {target} from {origin}")
+        return states
+
+    def validate_graph(self, sources: set[str]) -> set[str]:
+        graph = self.load("frontier/graph.json")
+        node_ids: set[str] = set()
+        root_count = 0
+        for node in graph.get("nodes", []):
+            node_id = node.get("id")
+            if not node_id or node_id in node_ids:
+                self.error(f"frontier/graph.json: missing or duplicate node id {node_id!r}")
+            node_ids.add(node_id)
+            if node.get("type") not in ALLOWED_NODE_TYPES:
+                self.error(f"node {node_id}: unsupported type {node.get('type')}")
+            if node.get("type") == "root-goal":
+                root_count += 1
+            for source_id in node.get("source_ids", []):
+                if source_id not in sources:
+                    self.error(f"node {node_id}: unknown source {source_id}")
+        if root_count != 1:
+            self.error(f"frontier graph must contain exactly one root-goal, found {root_count}")
+        edge_keys: set[tuple[str, str, str]] = set()
+        for edge in graph.get("edges", []):
+            key = (edge.get("from"), edge.get("to"), edge.get("type"))
+            if key in edge_keys:
+                self.error(f"duplicate graph edge {key}")
+            edge_keys.add(key)
+            if edge.get("from") not in node_ids or edge.get("to") not in node_ids:
+                self.error(f"edge {key}: endpoint missing")
+            if edge.get("type") not in ALLOWED_EDGE_TYPES:
+                self.error(f"edge {key}: unsupported type")
+            if not edge.get("evidence"):
+                self.error(f"edge {key}: evidence is required")
+            for evidence in edge.get("evidence", []):
+                if evidence not in sources and not (ROOT / evidence).exists():
+                    self.error(f"edge {key}: unresolved evidence reference {evidence}")
+        goal = self.load("governance/root-goal.json")
+        if goal.get("id") not in node_ids:
+            self.error("root-goal.json id is missing from graph")
+        return node_ids
+
+    def validate_baseline(self, sources: set[str]) -> None:
+        baseline = self.load("frontier/baseline.json")
+        seen: set[str] = set()
+        for item in baseline.get("baselines", []):
+            if item.get("id") in seen:
+                self.error(f"baseline duplicate id {item.get('id')}")
+            seen.add(item.get("id"))
+            for source_id in item.get("source_ids", []):
+                if source_id not in sources:
+                    self.error(f"baseline {item.get('id')}: unknown source {source_id}")
+
+    def validate_claims(self, node_ids: set[str], sources: set[str], states: set[str]) -> None:
+        claims_root = ROOT / "claims"
+        for directory in claims_root.iterdir():
+            if not directory.is_dir():
+                continue
+            claim_id = directory.name
+            if not CLAIM_RE.fullmatch(claim_id):
+                self.error(f"claims/{claim_id}: invalid claim directory id")
+                continue
+            present = {str(path.relative_to(directory)) for path in directory.rglob("*") if path.is_file()}
+            missing = REQUIRED_CLAIM_FILES - present
+            if missing:
+                self.error(f"claims/{claim_id}: missing files {sorted(missing)}")
+                continue
+            claim = self.load(f"claims/{claim_id}/claim.json")
+            run = self.load(f"claims/{claim_id}/agent_run.json")
+            evidence = self.load(f"claims/{claim_id}/evidence/index.json")
+            if claim.get("id") != claim_id:
+                self.error(f"claims/{claim_id}: claim.json id mismatch")
+            missing_keys = REQUIRED_CLAIM_KEYS - set(claim)
+            if missing_keys:
+                self.error(f"claims/{claim_id}: claim.json missing keys {sorted(missing_keys)}")
+            if claim.get("schema_version") != "1.0.0":
+                self.error(f"claims/{claim_id}: unsupported claim schema version")
+            if claim.get("track") not in TRACKS:
+                self.error(f"claims/{claim_id}: unsupported track {claim.get('track')}")
+            if claim.get("claim_type") not in CLAIM_TYPES:
+                self.error(f"claims/{claim_id}: unsupported claim type {claim.get('claim_type')}")
+            if claim.get("evidence_level") not in {f"E{i}" for i in range(6)}:
+                self.error(f"claims/{claim_id}: invalid evidence level")
+            if not isinstance(claim.get("statement"), str) or len(claim.get("statement", "")) < 30:
+                self.error(f"claims/{claim_id}: statement is not precise enough")
+            if not isinstance(claim.get("falsification_condition"), str) or len(claim.get("falsification_condition", "")) < 20:
+                self.error(f"claims/{claim_id}: falsification condition is too short")
+            if not set(claim.get("requested_next_roles", [])).issubset(ROLES):
+                self.error(f"claims/{claim_id}: unknown requested role")
+            if claim.get("status") not in states:
+                self.error(f"claims/{claim_id}: unknown status {claim.get('status')}")
+            if claim.get("claim_type") == "candidate-proof" and claim.get("status") != "candidate-proof":
+                self.error(f"claims/{claim_id}: candidate proof must use candidate-proof status")
+            if claim.get("status") == "candidate-proof" and claim.get("claim_type") != "candidate-proof":
+                self.error(f"claims/{claim_id}: candidate-proof status requires matching claim type")
+            if claim.get("author_run_id") != run.get("run_id"):
+                self.error(f"claims/{claim_id}: author run id mismatch")
+            required_run = {
+                "schema_version", "run_id", "actor", "role", "runtime",
+                "base_commit", "context_inputs", "author_hidden_reasoning_shared",
+                "network_access", "tools", "started_at",
+            }
+            missing_run = required_run - set(run)
+            if missing_run:
+                self.error(f"claims/{claim_id}: agent_run.json missing keys {sorted(missing_run)}")
+            if run.get("role") not in ROLES:
+                self.error(f"claims/{claim_id}: unsupported author role {run.get('role')}")
+            if not re.fullmatch(r"([a-f0-9]{40}|UNCOMMITTED-INITIAL-SCAFFOLD)", str(run.get("base_commit", ""))):
+                self.error(f"claims/{claim_id}: invalid base commit")
+            if evidence.get("claim_id") != claim_id:
+                self.error(f"claims/{claim_id}: evidence claim id mismatch")
+            for node_id in claim.get("graph_node_ids", []):
+                if node_id not in node_ids:
+                    self.error(f"claims/{claim_id}: unknown graph node {node_id}")
+            for source_id in claim.get("source_ids", []):
+                if source_id not in sources:
+                    self.error(f"claims/{claim_id}: unknown source {source_id}")
+            if self.strict:
+                for path in directory.rglob("*"):
+                    if path.is_file() and "SCAFFOLD" in path.read_text(encoding="utf-8", errors="ignore"):
+                        self.error(f"{path.relative_to(ROOT)}: unresolved SCAFFOLD marker")
+
+    def validate_reviews(self) -> None:
+        claims = {path.name for path in (ROOT / "claims").iterdir() if path.is_dir()}
+        for path in (ROOT / "reviews").rglob("*.json"):
+            review = self.load(str(path.relative_to(ROOT)))
+            required = {
+                "schema_version", "review_id", "claim_id", "claim_commit",
+                "reviewer_run_id", "reviewer_actor", "reviewer_runtime",
+                "review_base_commit", "context_inputs", "role", "independence", "decision",
+                "findings", "evidence_checked", "limitations",
+            }
+            missing = required - set(review)
+            if missing:
+                self.error(f"{path.relative_to(ROOT)}: missing review keys {sorted(missing)}")
+            claim_id = review.get("claim_id")
+            if claim_id not in claims:
+                self.error(f"{path.relative_to(ROOT)}: review references missing claim {claim_id}")
+                continue
+            claim = self.load(f"claims/{claim_id}/claim.json")
+            if review.get("reviewer_run_id") == claim.get("author_run_id"):
+                self.error(f"{path.relative_to(ROOT)}: author cannot independently review own claim")
+            if review.get("role") not in {"formalizer", "falsifier", "verifier", "reproducer", "auditor"}:
+                self.error(f"{path.relative_to(ROOT)}: unsupported review role")
+            if review.get("decision") not in {"supports", "needs-revision", "blocked", "refutes", "inconclusive"}:
+                self.error(f"{path.relative_to(ROOT)}: unsupported review decision")
+            if not re.fullmatch(r"[a-f0-9]{40}", str(review.get("claim_commit", ""))):
+                self.error(f"{path.relative_to(ROOT)}: claim_commit must be an exact SHA")
+            if not re.fullmatch(r"[a-f0-9]{40}", str(review.get("review_base_commit", ""))):
+                self.error(f"{path.relative_to(ROOT)}: review_base_commit must be an exact SHA")
+            if not review.get("reviewer_actor") or not review.get("reviewer_runtime"):
+                self.error(f"{path.relative_to(ROOT)}: reviewer identity and runtime required")
+            if not isinstance(review.get("context_inputs"), list):
+                self.error(f"{path.relative_to(ROOT)}: context_inputs must be a list")
+            independence = review.get("independence", {})
+            if review.get("role") in {"verifier", "reproducer"}:
+                if not independence.get("different_from_author") or independence.get("author_hidden_reasoning_shared"):
+                    self.error(f"{path.relative_to(ROOT)}: independence gate failed")
+
+    def run(self) -> int:
+        self.validate_all_json()
+        self.validate_storage()
+        sources = self.source_ids()
+        states = self.validate_statuses()
+        node_ids = self.validate_graph(sources)
+        self.validate_baseline(sources)
+        self.validate_claims(node_ids, sources, states)
+        self.validate_reviews()
+        for warning in self.warnings:
+            print(f"WARNING: {warning}")
+        for error in self.errors:
+            print(f"ERROR: {error}")
+        print(f"validation: {len(self.errors)} error(s), {len(self.warnings)} warning(s)")
+        return 1 if self.errors else 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--strict", action="store_true")
+    args = parser.parse_args()
+    return Validator(strict=args.strict).run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

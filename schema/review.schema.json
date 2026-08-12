@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/riemann-frontier/review.schema.json",
+  "title": "Independent claim review",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "review_id", "claim_id", "claim_commit", "reviewer_run_id", "reviewer_actor", "reviewer_runtime", "review_base_commit", "context_inputs", "role", "independence", "decision", "findings", "evidence_checked", "limitations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "review_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "claim_id": {"type": "string", "pattern": "^rf-[0-9]{8}-[a-z0-9-]+$"},
+    "claim_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "reviewer_run_id": {"type": "string"},
+    "reviewer_actor": {"type": "string", "minLength": 1},
+    "reviewer_runtime": {"type": "string", "minLength": 2},
+    "review_base_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+    "context_inputs": {"type": "array", "items": {"type": "string"}},
+    "role": {"enum": ["formalizer", "falsifier", "verifier", "reproducer", "auditor"]},
+    "independence": {
+      "type": "object",
+      "required": ["different_from_author", "clean_checkout", "author_hidden_reasoning_shared"],
+      "properties": {
+        "different_from_author": {"type": "boolean"},
+        "clean_checkout": {"type": "boolean"},
+        "author_hidden_reasoning_shared": {"type": "boolean"}
+      }
+    },
+    "decision": {"enum": ["supports", "needs-revision", "blocked", "refutes", "inconclusive"]},
+    "findings": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence_checked": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  }
+}

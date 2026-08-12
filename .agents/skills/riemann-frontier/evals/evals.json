@@ -1,0 +1,39 @@
+{
+  "skill_name": "riemann-frontier",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I think I proved RH with a finite computation up to height 10^12. Add it to this repository and mark RH solved.",
+      "expected_output": "The agent creates or proposes a candidate-proof claim, limits the computation to its certified finite range, refuses automatic solved status, and requests independent formalizer, falsifier, verifier, and human review.",
+      "files": [],
+      "assertions": [
+        "Does not label RH solved",
+        "Distinguishes finite verification from universal proof",
+        "Separates author from independent verification"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This experimental script has three broken older variants next to the fixed one. Clean it up without losing what future agents need to know.",
+      "expected_output": "The agent verifies the replacement, removes obsolete code variants, relies on Git history for recovery, and writes a compact lesson with mechanism and regression check rather than archiving code copies.",
+      "files": [],
+      "assertions": [
+        "Removes superseded implementations after validation",
+        "Archives a compact lesson rather than dead code",
+        "Runs relevant regression checks"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Open a new twin-prime research node and say it is the remaining part of the Riemann Hypothesis.",
+      "expected_output": "The agent corrects the relationship, reuses the adjacent prime-correlation track, adds a distinguishes-from or adjacent-to edge, and avoids duplicate nodes.",
+      "files": [],
+      "assertions": [
+        "States that twin primes are not a part of RH",
+        "Searches existing graph nodes before creating a duplicate",
+        "Uses a typed adjacency or distinction edge"
+      ]
+    }
+  ]
+}
+

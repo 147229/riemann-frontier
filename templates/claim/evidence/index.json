@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "{{CLAIM_ID}}",
+  "commands": [],
+  "inputs": [],
+  "outputs": [],
+  "external_artifacts": [],
+  "deterministic": true,
+  "random_seeds": [],
+  "known_gaps": ["SCAFFOLD: replace before requesting review"]
+}
+

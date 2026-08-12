@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "initial": "scaffold",
+  "states": [
+    "scaffold",
+    "proposed",
+    "candidate-proof",
+    "evidence-backed",
+    "needs-revision",
+    "independently-verified",
+    "independently-reproduced",
+    "frontier-advanced",
+    "superseded",
+    "blocked",
+    "refuted",
+    "withdrawn"
+  ],
+  "transitions": {
+    "scaffold": ["proposed", "withdrawn"],
+    "proposed": ["candidate-proof", "evidence-backed", "needs-revision", "blocked", "refuted", "withdrawn"],
+    "candidate-proof": ["needs-revision", "blocked", "refuted", "independently-verified", "withdrawn"],
+    "evidence-backed": ["needs-revision", "independently-verified", "blocked", "refuted", "withdrawn"],
+    "needs-revision": ["proposed", "evidence-backed", "candidate-proof", "blocked", "withdrawn"],
+    "independently-verified": ["needs-revision", "independently-reproduced", "blocked", "refuted"],
+    "independently-reproduced": ["needs-revision", "frontier-advanced", "blocked", "refuted"],
+    "frontier-advanced": ["needs-revision", "refuted", "superseded"],
+    "superseded": [],
+    "blocked": ["proposed", "needs-revision", "withdrawn"],
+    "refuted": [],
+    "withdrawn": []
+  },
+  "promotion_gates": {
+    "frontier-advanced": [
+      "exact claim statement",
+      "registered primary sources",
+      "independent verification",
+      "independent reproduction when computational",
+      "auditor review",
+      "human steward decision",
+      "exact reviewed commit SHA"
+    ]
+  },
+  "automation_forbidden_promotions": ["frontier-advanced", "RH-solved"]
+}
