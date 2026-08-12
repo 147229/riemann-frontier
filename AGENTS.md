@@ -38,7 +38,7 @@ An agent/session that authored a claim must not fill its independent verifier or
 | An idea nobody has tried yet | `sketches/` |
 | An implementation bug that was fixed | `lessons/` |
 
-An honest failure filed in `attempts/` is a complete run. Do not convert a failed attack into a smaller adjacent success in order to have something to submit; that is the drift the charter's non-goals name. `attempts/` and `sketches/` carry no status, cannot be promoted in place, and `sketches/` cannot be cited at all.
+An honest failure filed in `attempts/` is a complete record of what happened. It is not a substitute for the work and does not make a run productive; it makes a run truthful. Do not convert a failed attack into a smaller adjacent success in order to have something to submit; that is the drift the charter's non-goals name, and filing an attempt is the alternative to it, not a way to close a run early. An outcome of `route-refuted` is the author's own assessment of their own route and is not a repository finding until a falsifier or verifier says so. `attempts/` and `sketches/` carry no status, cannot be promoted in place, and `sketches/` cannot be cited at all.
 
 Before starting, read `scripts/graph_report.py` output. It prints the open frontier queue by declared leverage and the primary RH tracks that carry no registered number.
 
@@ -119,9 +119,7 @@ Run the smallest relevant check during iteration and all five before requesting 
 
 ## Protected paths
 
-Changes to `governance/root-goal.json`, `governance/status-transitions.json`, `schema/`, `.github/workflows/`, `scripts/validate_repo.py`, or this file alter the rules of the graph. They require a dedicated policy PR and steward review. Research agents must not relax a gate to make their own claim pass.
-
-`frontier/baseline.json` is CODEOWNER-owned but is not a policy path. Registering or superseding a baseline is ordinary research work and belongs in the claim PR that establishes it.
+Changes to `governance/root-goal.json`, `governance/status-transitions.json`, `schema/`, `.github/workflows/`, or this file alter the rules of the graph. They require a dedicated policy PR and steward review. Research agents must not relax a gate to make their own claim pass.
 
 ## Internet and source rules
 

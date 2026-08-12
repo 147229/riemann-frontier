@@ -63,6 +63,23 @@ REQUIRED_RUN_KEYS = {
     "context_inputs", "author_hidden_reasoning_shared", "network_access",
     "tools", "started_at",
 }
+SKETCH_CITATION_RE = re.compile(r"sketches/(?!README\.md)[a-z0-9-]+\.md")
+
+
+def lineage_family(entry: str) -> str:
+    """Reduce a provider/model string to the provider and model family.
+
+    Two runs on `anthropic/claude-opus-5` and `anthropic/claude-sonnet-4-6` share
+    training lineage in every sense the policy cares about, so comparing full
+    model strings would report them as disjoint and suppress the note that says
+    what a same-family review leaves unchecked. Comparing `anthropic/claude`
+    against `anthropic/claude` does not. Version and size suffixes are dropped;
+    the provider is kept, because `openai/gpt-5` and `anthropic/claude-opus-5`
+    really are different lineages.
+    """
+    text = str(entry).strip().lower()
+    provider, _, model = text.partition("/")
+    return f"{provider}/{model.split('-')[0]}" if model else text
 
 
 class Validator:
@@ -371,11 +388,18 @@ class Validator:
 
         cited: list[str] = []
         for source in self.load("sources/registry.json").get("sources", []):
-            if "sketches/" in str(source.get("url", "")):
+            if SKETCH_CITATION_RE.search(str(source.get("url", ""))):
                 cited.append(f"source {source.get('id')}")
-        for path in (ROOT / "claims").rglob("*"):
-            if path.is_file() and "sketches/" in path.read_text(encoding="utf-8", errors="ignore"):
-                cited.append(str(path.relative_to(ROOT)))
+        for area in ("claims", "attempts", "reviews"):
+            root = ROOT / area
+            if not root.is_dir():
+                continue
+            for path in sorted(root.rglob("*")):
+                if not path.is_file() or path.suffix not in {".json", ".md"}:
+                    continue
+                text = path.read_text(encoding="utf-8", errors="ignore")
+                if SKETCH_CITATION_RE.search(text):
+                    cited.append(str(path.relative_to(ROOT)))
         for location in cited:
             self.error(
                 f"{location}: cites a sketches/ path; a sketch must become a question node, "
@@ -485,6 +509,11 @@ class Validator:
                     self.error(f"attempts/{attempt_id}: unknown source {source_id}")
             if attempt.get("author_run_id") != run.get("run_id"):
                 self.error(f"attempts/{attempt_id}: author run id mismatch")
+            registered_in = attempt.get("targets_registered_in")
+            if registered_in is not None and not re.fullmatch(r"[0-9a-f]{40}", str(registered_in)):
+                self.error(
+                    f"attempts/{attempt_id}: targets_registered_in must be a full 40-hex commit SHA"
+                )
             missing_run = REQUIRED_RUN_KEYS - set(run)
             if missing_run:
                 self.error(f"attempts/{attempt_id}: agent_run.json missing keys {sorted(missing_run)}")
@@ -545,7 +574,8 @@ class Validator:
         produce false declarations. What must not happen is that a same-lineage
         review is silently counted as if it were a fully independent one.
         """
-        author_run = self.load(f"claims/{claim_id}/agent_run.json")
+        author_path = ROOT / "claims" / claim_id / "agent_run.json"
+        author_run = self.load(f"claims/{claim_id}/agent_run.json") if author_path.is_file() else {}
         author_lineage = author_run.get("model_lineage")
         reviewer_lineage = independence.get("reviewer_model_lineage")
         declared = independence.get("model_lineage_disjoint")
@@ -555,13 +585,15 @@ class Validator:
                 "so this review's independence is established only for the information path"
             )
             return
-        actual = not (set(author_lineage) & set(reviewer_lineage))
+        author_families = {lineage_family(entry) for entry in author_lineage}
+        reviewer_families = {lineage_family(entry) for entry in reviewer_lineage}
+        actual = not (author_families & reviewer_families)
         if declared is None:
             self.warning(f"{relative}: model_lineage_disjoint not declared")
         elif bool(declared) != actual:
             self.error(
-                f"{relative}: model_lineage_disjoint says {declared} but the declared lineages "
-                f"{sorted(author_lineage)} and {sorted(reviewer_lineage)} say {actual}"
+                f"{relative}: model_lineage_disjoint says {declared} but the declared families "
+                f"{sorted(author_families)} and {sorted(reviewer_families)} say {actual}"
             )
         if not actual and not str(independence.get("shared_lineage_note", "")).strip():
             self.error(

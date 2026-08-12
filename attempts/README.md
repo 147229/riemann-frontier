@@ -47,6 +47,12 @@ E3 and above describe independent checking, which is a property of claims.
 cannot name the number it was trying to move was not an attack on the frontier, and
 the validator rejects it.
 
+When an attempt is filed in the same change that registers the baselines it names,
+the run's `base_commit` necessarily predates them, and a reproducer checking that
+commit out finds nothing to resolve `targeted` against. Set the optional
+`targets_registered_in` to the full SHA at which those ids exist. Do not adjust
+`base_commit` to hide the gap; where the run actually started is evidence.
+
 `first_blocking_step` is the field that makes the record worth keeping. "The bound
 did not improve" is not a blocking step. "The Lemma 2 parameter column is only valid
 to exp(56.693) and the splice threshold moves with the denominator, so any smaller
@@ -59,7 +65,12 @@ status in `governance/status-transitions.json` or a review decision. `refuted` i
 promoted claim status and means something a reviewer established; `route-refuted` is an
 author saying their own route did not work.
 
-- `route-refuted` — the route is shown not to work, with the reason.
+- `route-refuted` — the route is shown not to work, with the reason. This is the
+  author's assessment of the author's own route. It is not a repository finding that
+  the route is dead, and nobody else should treat it as one until a falsifier or
+  verifier has said so. Retiring a live route by filing it as `route-refuted` is the
+  failure mode this label invites; state the reason precisely enough that someone can
+  disagree with it.
 - `route-stalled` — no refutation; the author ran out of technique, budget, or range.
   Say which.
 - `route-inconclusive` — the run did not produce enough information to distinguish the

@@ -19,9 +19,27 @@ OPEN_STATUSES = {"open", "active", "proposed"}
 FRONTIER_TYPES = {"question", "obstruction"}
 
 
-def leverage(node: dict) -> int:
+def baseline_tracks() -> dict[str, str]:
+    baseline = json.loads((ROOT / "frontier/baseline.json").read_text(encoding="utf-8"))
+    return {item["id"]: item.get("track", "") for item in baseline["baselines"]}
+
+
+def leverage(node: dict, tracks: dict[str, str]) -> tuple[int, int]:
+    """Score a node as (RH movement, adjacent movement).
+
+    Only a baseline registered on a primary RH track counts toward the first
+    number, so listing more adjacent baselines cannot lift a node above an RH
+    one; it only makes the second number larger. Unlocked nodes are counted as
+    adjacent movement because unlocking a node is not itself a moved number.
+    """
     resolved = node.get("if_resolved") or {}
-    return len(resolved.get("unlocks", [])) + len(resolved.get("moves_baseline", []))
+    rh = adjacent = 0
+    for baseline_id in resolved.get("moves_baseline", []):
+        if tracks.get(baseline_id) in RH_TRACKS:
+            rh += 1
+        else:
+            adjacent += 1
+    return rh, adjacent + len(resolved.get("unlocks", []))
 
 
 def print_frontier_queue(nodes: list[dict]) -> None:
@@ -31,6 +49,7 @@ def print_frontier_queue(nodes: list[dict]) -> None:
     if_resolved. An unscored node is not a low-value node, it is an unmeasured
     one, so the two are reported separately rather than ranked together.
     """
+    tracks = baseline_tracks()
     candidates = [
         node for node in nodes
         if node["type"] in FRONTIER_TYPES and node.get("status") in OPEN_STATUSES
@@ -41,14 +60,15 @@ def print_frontier_queue(nodes: list[dict]) -> None:
     parked = [n for n in scored if not (n["if_resolved"]).get("actionable", True)]
 
     print()
-    print("open frontier queue (declared leverage, highest first):")
+    print("open frontier queue (RH baselines moved, then adjacent movement):")
     if not actionable:
         print("  none")
-    for node in sorted(actionable, key=lambda n: (-leverage(n), n["id"])):
+    for node in sorted(actionable, key=lambda n: (-leverage(n, tracks)[0], -leverage(n, tracks)[1], n["id"])):
         resolved = node["if_resolved"]
+        rh, adjacent = leverage(node, tracks)
         moves = ", ".join(resolved.get("moves_baseline", [])) or "no baseline"
         unlocks = ", ".join(resolved.get("unlocks", [])) or "nothing declared"
-        print(f"  [{leverage(node):2d}] {node['id']}")
+        print(f"  [rh {rh:2d} | adj {adjacent:2d}] {node['id']}")
         print(f"       moves: {moves}")
         print(f"       unlocks: {unlocks}")
     if parked:
@@ -66,7 +86,7 @@ def print_track_coverage() -> None:
     untracked = sum(1 for item in baseline["baselines"] if not item.get("track"))
     claims_root = ROOT / "claims"
     claim_tracks: collections.Counter[str] = collections.Counter()
-    for directory in sorted(claims_root.iterdir()):
+    for directory in sorted(claims_root.iterdir()) if claims_root.is_dir() else []:
         claim_file = directory / "claim.json"
         if directory.is_dir() and claim_file.is_file():
             claim = json.loads(claim_file.read_text(encoding="utf-8"))

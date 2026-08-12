@@ -113,12 +113,37 @@ class ModelLineageTests(unittest.TestCase):
         self.assertEqual(errors, [])
         self.assertEqual(warnings, [])
 
+    def test_same_provider_family_is_not_disjoint(self):
+        family = self.module.lineage_family
+        self.assertEqual(
+            family("anthropic/claude-opus-5"), family("anthropic/claude-sonnet-4-6")
+        )
+
+    def test_different_providers_are_disjoint(self):
+        family = self.module.lineage_family
+        self.assertNotEqual(family("anthropic/claude-opus-5"), family("openai/gpt-5"))
+        self.assertNotEqual(family("anthropic/claude-opus-5"), family("human/none"))
+
 
 class SketchFirewallTests(unittest.TestCase):
-    def test_sketches_are_not_cited_anywhere(self):
-        for path in (ROOT / "claims").rglob("*"):
-            if path.is_file():
-                self.assertNotIn("sketches/", path.read_text(encoding="utf-8", errors="ignore"))
+    def test_a_sketch_path_is_recognised_as_a_citation(self):
+        module = load_validator_module()
+        pattern = module.SKETCH_CITATION_RE
+        self.assertTrue(pattern.search("see sketches/lambda-interval-narrowing.md"))
+        self.assertTrue(pattern.search('{"note": "from sketches/an-idea.md"}'))
+
+    def test_the_contract_file_and_prose_are_not_citations(self):
+        pattern = load_validator_module().SKETCH_CITATION_RE
+        self.assertIsNone(pattern.search("sketches/README.md defines the area"))
+        self.assertIsNone(pattern.search("nothing in sketches/ may be cited"))
+
+    def test_no_area_that_can_be_depended_on_cites_a_sketch(self):
+        module = load_validator_module()
+        for area in ("claims", "attempts", "reviews"):
+            for path in (ROOT / area).rglob("*"):
+                if path.is_file():
+                    text = path.read_text(encoding="utf-8", errors="ignore")
+                    self.assertIsNone(module.SKETCH_CITATION_RE.search(text), path)
         graph = load_json("frontier/graph.json")
         for edge in graph["edges"]:
             for evidence in edge["evidence"]:
@@ -186,6 +211,48 @@ class BaselineTrackTests(unittest.TestCase):
         self.assertIn("scope_warning", entry)
         self.assertNotIn("proves", entry["statement"].lower())
         self.assertIn("does not make it easier", entry["scope_warning"])
+
+
+class SchemaDriftTests(unittest.TestCase):
+    """Keep the hand-written checks and the published schemas saying the same thing.
+
+    `scripts/validate_repo.py` carries no third-party dependency by design, so the
+    JSON Schemas are documentation that nothing executes. That is tolerable only if
+    the two cannot drift apart silently: a schema loosened without the validator is
+    a gate that looks enforced and is not.
+    """
+
+    def setUp(self):
+        self.module = load_validator_module()
+        self.attempt_schema = load_json("schema/attempt.schema.json")
+
+    def test_attempt_outcomes_match_the_schema(self):
+        self.assertEqual(
+            self.module.ATTEMPT_OUTCOMES,
+            set(self.attempt_schema["properties"]["outcome"]["enum"]),
+        )
+
+    def test_attempt_evidence_cap_matches_the_schema(self):
+        self.assertEqual(
+            self.module.ATTEMPT_EVIDENCE_LEVELS,
+            set(self.attempt_schema["properties"]["evidence_level"]["enum"]),
+        )
+
+    def test_required_attempt_keys_match_the_schema(self):
+        self.assertEqual(
+            self.module.REQUIRED_ATTEMPT_KEYS, set(self.attempt_schema["required"])
+        )
+
+    def test_tracks_match_the_schema(self):
+        self.assertEqual(
+            self.module.TRACKS, set(self.attempt_schema["properties"]["track"]["enum"])
+        )
+
+    def test_every_schema_property_the_validator_reads_is_declared(self):
+        source = (ROOT / "scripts/validate_repo.py").read_text(encoding="utf-8")
+        for field in ("targets_registered_in", "not_a_claim", "first_blocking_step"):
+            self.assertIn(field, self.attempt_schema["properties"], field)
+            self.assertIn(field, source, field)
 
 
 if __name__ == "__main__":

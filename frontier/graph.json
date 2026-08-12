@@ -48,8 +48,6 @@
     {"from": "kr-dbn-lambda-upper-0-22", "to": "track-rh-computation", "type": "depends-on", "evidence": ["polymath15-2019-dbn-upper-bound"]},
     {"from": "kr-critical-line-5-12", "to": "q-improve-critical-line-proportion", "type": "narrows", "evidence": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"]},
     {"from": "kr-critical-line-5-12", "to": "q-rh-zero-location", "type": "narrows", "evidence": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"]},
-    {"from": "kr-zero-density-30-13", "to": "q-density-hypothesis-exponent-2", "type": "narrows", "evidence": ["guth-maynard-2026-large-values"]},
-    {"from": "q-density-hypothesis-exponent-2", "to": "q-rh-zero-location", "type": "adjacent-to", "evidence": ["docs/research-charter.md"]},
-    {"from": "q-improve-critical-line-proportion", "to": "q-rh-zero-location", "type": "adjacent-to", "evidence": ["docs/research-charter.md"]}
+    {"from": "kr-zero-density-30-13", "to": "q-density-hypothesis-exponent-2", "type": "narrows", "evidence": ["guth-maynard-2026-large-values"]}
   ]
 }

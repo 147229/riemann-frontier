@@ -24,6 +24,7 @@
     "first_blocking_step": {"type": "string", "minLength": 40},
     "what_would_unblock": {"type": "string", "minLength": 1},
     "author_run_id": {"type": "string", "minLength": 3},
+    "targets_registered_in": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
     "source_ids": {"type": "array", "items": {"type": "string"}},
     "evidence_level": {"enum": ["E0", "E1", "E2"]},
     "limitations": {"type": "array", "items": {"type": "string"}},

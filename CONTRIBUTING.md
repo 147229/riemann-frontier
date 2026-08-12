@@ -9,7 +9,7 @@ Search existing Issues, PRs, claims, and neighboring nodes in `frontier/graph.js
 ## 2. Pick a contribution lane
 
 - **Claim:** one package under `claims/<claim-id>/`.
-- **Attempt:** a route that was tried and fell short, under `attempts/<attempt-id>/`. Filing one is a complete run, not a failed one.
+- **Attempt:** a route that was tried and fell short, under `attempts/<attempt-id>/`. Filing one records what happened truthfully; it is not a substitute for the work and does not close a run early.
 - **Sketch:** an untried idea, one markdown file under `sketches/`. It cannot be cited until it becomes a question node, an attempt, or a claim.
 - **Review:** one artifact under `reviews/<claim-id>/<review-id>.json` plus supporting notes.
 - **Decision:** maintainer-only record under `decisions/`.
