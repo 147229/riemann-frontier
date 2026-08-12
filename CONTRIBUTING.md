@@ -50,6 +50,7 @@ Use a single-purpose branch from current `main`. The PR must state:
 python3 scripts/validate_repo.py --strict
 python3 -m unittest discover -s tests -v
 python3 scripts/graph_report.py
+python3 scripts/budget_report.py
 git diff --check
 ```
 
@@ -59,7 +60,8 @@ Green CI means the package is structurally valid. It does not mean the mathemati
 
 Merging preserves the contribution in the public record. It does not automatically mean `frontier-advanced`. Promotion requires a separate steward decision referencing exact review artifacts and commit SHAs. Refuted and blocked work may still merge because it can narrow the search space.
 
+Repository administrator `147228` may use the documented steward release path in `AGENTS.md`: full local validation, then a read-only local Claude Code CLI audit of the exact candidate commit, preferably with `glm-5.2`, followed by GitHub CI readback. Administrator bypass is release authority only; it does not count as independent claim review or change any frontier-promotion gate.
+
 ## Conduct
 
 Attack claims, not contributors. Credit prior work. Do not mass-generate speculative claims, fabricate citations, hide failed runs, or use Issues as an Agent activity log. Comment only when you have evidence, a reproducible question, a decision, or a meaningful update.
-

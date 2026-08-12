@@ -19,7 +19,10 @@ After the initial public push, configure these settings in GitHub. Repository fi
 - Require `deterministic-validation` to pass.
 - Require conversation resolution.
 - Block force pushes and deletions.
-- Do not allow administrators or Agents to bypass the candidate-proof firewall casually.
+- Allow administrator bypass so repository steward `147228` can use the release path defined in `AGENTS.md`: full local validation, a read-only exact-commit Claude Code CLI audit (`glm-5.2` preferred), then GitHub CI readback.
+- Do not grant administrator or bypass roles to research Agents. The bypass changes release mechanics only; it never bypasses the candidate-proof firewall, independent mathematical review, or frontier-promotion gates.
+
+GitHub cannot enforce the local model-audit step. The steward records the reviewed SHA, configured model, verdict, and blocking findings in the task handoff or existing PR without committing full model transcripts. A failed post-push CI run requires an immediate fix-forward or revert; it must not be described as a successful release.
 
 ## Labels
 
@@ -32,4 +35,3 @@ Create compact label families rather than a label per topic:
 ## Size and artifact practice
 
 Treat budget output as advisory. Enable releases or an external durable artifact store only when large irreducible evidence appears. Do not create a repository archive of obsolete code; remove it after a verified fix and keep only a compact lesson.
-

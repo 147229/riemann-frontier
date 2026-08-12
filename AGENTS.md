@@ -37,6 +37,19 @@ An agent/session that authored a claim must not fill its independent verifier or
 - Modify only the claim/review paths declared in the PR unless the Issue explicitly authorizes infrastructure changes.
 - Never rewrite another agent's evidence. Add a review, contradiction edge, or superseding claim.
 
+## Steward release path
+
+The normal contributor path remains one focused PR with the required independent review. Repository administrator `147228` may instead push or merge an administrator-authored change after all of these release gates are met:
+
+1. the exact candidate commit passes the full local validation commands below;
+2. a read-only local Claude Code CLI audit reports the exact commit, actual configured model, verdict, and blocking findings;
+3. the audit verdict is `APPROVE` with no HIGH or MEDIUM finding;
+4. `glm-5.2` is preferred; any fallback model must be named explicitly with the reason for fallback;
+5. the GitHub CI result is read back after the push or, when a PR already exists, before merge;
+6. the task or PR handoff records the reviewed SHA and audit verdict without committing a full model transcript.
+
+This is a steward-controlled engineering release path, not independent mathematical review. It cannot promote a claim, satisfy a claim's verifier or reproducer slot, relax an evidence gate, or bypass the candidate-proof firewall. Other humans and Agents do not inherit administrator bypass authority.
+
 ## Repository hygiene
 
 - Treat size budgets as advisory signals, not reasons to discard necessary mathematics.
@@ -85,10 +98,11 @@ If a contribution purports to prove RH or another famous open problem:
 python3 scripts/validate_repo.py --strict
 python3 -m unittest discover -s tests -v
 python3 scripts/graph_report.py
+python3 scripts/budget_report.py
 git diff --check
 ```
 
-Run the smallest relevant check during iteration and all four before requesting review.
+Run the smallest relevant check during iteration and all five before requesting review or using the steward release path.
 
 ## Protected paths
 
