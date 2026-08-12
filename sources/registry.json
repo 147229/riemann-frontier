@@ -47,7 +47,7 @@
       "url": "https://arxiv.org/abs/1407.4897",
       "kind": "author-manuscript",
       "supports": ["bounded-gap-246", "geh-bound-6", "sieve-parity-limit"],
-      "version_note": "arXiv:1407.4897; verify latest version before changing baseline"
+      "version_note": "arXiv:1407.4897v4, revised 2014-12-22; journal reference Research in the Mathematical Sciences 1:12 (2014); retrieved 2026-08-12"
     },
     {
       "id": "polymath8-retrospective",
@@ -84,7 +84,17 @@
       "url": "https://arxiv.org/abs/2309.08522",
       "kind": "author-manuscript",
       "supports": ["weighted-level-66-over-107", "twin-prime-upper-bounds"],
-      "version_note": "arXiv:2309.08522; scope is weighted distribution, not an automatic improvement of H_1"
+      "version_note": "arXiv:2309.08522v1, submitted 2023-08-30; superseded for the triply-well-factorable exponent by pascadi-2025-distribution; scope is weighted distribution, not an automatic improvement of H_1"
+    },
+    {
+      "id": "pascadi-2025-distribution",
+      "title": "On the exponents of distribution of primes and smooth numbers",
+      "authors": ["Alexandru Pascadi"],
+      "url": "https://arxiv.org/abs/2505.00653v2",
+      "doi": "10.48550/arXiv.2505.00653",
+      "kind": "author-manuscript",
+      "supports": ["weighted-level-5-over-8", "twin-prime-upper-bound-3.203", "weighted-distribution-scope-audit"],
+      "version_note": "arXiv:2505.00653v2, revised 2025-06-29; 42 pages; retrieved 2026-08-12"
     },
     {
       "id": "flint-acb-dirichlet-docs",
@@ -146,4 +156,3 @@
     }
   ]
 }
-

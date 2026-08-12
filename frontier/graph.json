@@ -12,7 +12,8 @@
     {"id": "kr-geh-gap-6", "type": "known-result", "title": "Conditional GEH baseline H_1 <= 6", "status": "conditional", "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"]},
     {"id": "obs-sieve-parity", "type": "obstruction", "title": "Parity barrier in sieve methods", "status": "active", "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"]},
     {"id": "kr-function-field-twins", "type": "known-result", "title": "Quantitative twin-prime analogue over selected function fields", "status": "established", "source_ids": ["sawin-shusterman-2022"]},
-    {"id": "kr-weighted-66-107", "type": "known-result", "title": "Triply well-factorable distribution level 66/107", "status": "established", "source_ids": ["lichtman-2023-distribution"]},
+    {"id": "kr-weighted-66-107", "type": "known-result", "title": "Triply well-factorable distribution level 66/107", "status": "superseded", "source_ids": ["lichtman-2023-distribution"]},
+    {"id": "kr-weighted-5-8", "type": "known-result", "title": "Triply well-factorable distribution exponent 5/8 - epsilon", "status": "established", "source_ids": ["pascadi-2025-distribution"]},
     {"id": "exp-reproduce-246", "type": "experiment", "title": "Reproduce the certified optimization layer behind 246", "status": "proposed", "source_ids": ["polymath8b-2014"]},
     {"id": "comp-blockwise-zeros-1e5", "type": "computation", "title": "Block-decomposed certificate that all zeros to height 1e5 are simple and on the line", "status": "evidence-backed", "source_ids": ["flint-acb-dirichlet-docs", "turing-1953-zeta-calculations", "platt-trudgian-2021-rh-height"]}
   ],
@@ -28,6 +29,9 @@
     {"from": "q-twin-primes", "to": "obs-sieve-parity", "type": "blocked-by", "evidence": ["tao-polymath8b-summary"]},
     {"from": "kr-function-field-twins", "to": "obs-sieve-parity", "type": "adjacent-to", "evidence": ["sawin-shusterman-2022"]},
     {"from": "kr-weighted-66-107", "to": "q-fixed-shift-correlation", "type": "adjacent-to", "evidence": ["lichtman-2023-distribution"]},
+    {"from": "kr-weighted-5-8", "to": "kr-weighted-66-107", "type": "supersedes", "evidence": ["pascadi-2025-distribution"]},
+    {"from": "kr-weighted-5-8", "to": "q-fixed-shift-correlation", "type": "adjacent-to", "evidence": ["pascadi-2025-distribution"]},
+    {"from": "kr-weighted-5-8", "to": "kr-gap-246", "type": "adjacent-to", "evidence": ["frontier/baseline.json"]},
     {"from": "exp-reproduce-246", "to": "kr-gap-246", "type": "depends-on", "evidence": ["polymath8b-2014"]},
     {"from": "comp-blockwise-zeros-1e5", "to": "q-rh-zero-location", "type": "verifies-finite-range", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]},
     {"from": "comp-blockwise-zeros-1e5", "to": "track-rh-computation", "type": "depends-on", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]}
