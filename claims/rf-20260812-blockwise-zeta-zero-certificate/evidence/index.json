@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "rf-20260812-blockwise-zeta-zero-certificate",
+  "commands": [
+    "./code/run_range.sh global blocks_global 8",
+    "./code/run_range.sh priority blocks_priority 8",
+    "python3 code/merge_blocks.py blocks_priority/*.json --csv-out blocks.csv --summary-out summary_priority.json",
+    "python3 code/merge_blocks.py blocks_global/*.json --summary-out summary_global.json",
+    "python3 code/allocation_stats.py blocks_global blocks_priority",
+    "python3 code/boundary_check.py --t-max 100000 --step 1000",
+    "./code/test_run_range_safety.sh"
+  ],
+  "inputs": [
+    "height range (0, 100000], tiled by 100 blocks of height 1000",
+    "refinement strategy: global | priority",
+    "precision ladder 64,96,128,192,256,384,512,1024,2048,4096 bits, fixed in code",
+    "maximum bisection depth 14, fixed in code",
+    "no data files: every input is an integer argument or a code constant"
+  ],
+  "outputs": [
+    {
+      "path": "evidence/blocks.csv",
+      "sha256": "1fda4360751b061dc9844b1413cb2bfcc441293146ddd9e3439489ac6a64dead",
+      "description": "per-block certificate table for the priority run: t_lo, t_hi, n_lo, n_hi, delta_n, sign_changes, max_precision_bits, strategy, evaluations, bracket_digest"
+    },
+    {
+      "path": "evidence/summary_priority.json",
+      "sha256": "03ffb8b014a6b597a22a6e2d1940798ef98d04af799e4f2ae8664fd11abf3163",
+      "description": "composed range summary, priority order, host 1"
+    },
+    {
+      "path": "evidence/summary_global.json",
+      "sha256": "1b072747534470be7ed06c9fd1944ac89f7ae023602a45f09842dc3d99fa0cc4",
+      "description": "composed range summary, global order, host 1"
+    },
+    {
+      "path": "evidence/summary_priority_host2.json",
+      "sha256": "4b874fdfb2e0b43790c3f6aa534fe3fe97ef70a1e03f66f972e65ad326794f28",
+      "description": "composed range summary, priority order, host 2, same actor"
+    },
+    {
+      "path": "evidence/boundary_check.json",
+      "sha256": "5fa5140e1f0de3bda46e73c405a98378f1e5703f5089766b6eeeb594792f546f",
+      "description": "Gram-index gross-error guard at all 100 block boundaries; N(t) minus Gram index stays in {1, 2}"
+    },
+    {
+      "path": "code/verify_block.py",
+      "sha256": "f9aa4b4393a4a6727911d81219ddb2acdd1b6b08f2927fa44cf2591ea8a91c34",
+      "description": "single-block certifier, Path A count against Path B certified sign changes"
+    },
+    {
+      "path": "code/merge_blocks.py",
+      "sha256": "82fe8a4831943cdbbd16405fc19ce0f7c64e47f1a8a0abf18a5f43bd0b224d07",
+      "description": "tiling, count-chaining and digest composition; performs no mathematics"
+    },
+    {
+      "path": "code/boundary_check.py",
+      "sha256": "9f2b9e6f27593064f5b9f381a187c154395bd1c8657c346e2562be9587d718f5",
+      "description": "Gram-index gross-error guard"
+    },
+    {
+      "path": "code/allocation_stats.py",
+      "sha256": "bda40850095f6fb12e9552a96f98fd8c4793d46953f75f045bb5603caf6b81bf",
+      "description": "reproduces the allocation table in README.md from the two block directories"
+    },
+    {
+      "path": "code/run_range.sh",
+      "sha256": "0ec447f352ef162d934824782a22dd121446b4f83ec8742ac7d0b5ba32d0cc27",
+      "description": "shards the 100 blocks across worker processes; creates only a new relative output directory under a validated parent"
+    },
+    {
+      "path": "code/test_run_range_safety.sh",
+      "sha256": "153704459f15489c097202a2718c0c4893a96dda5f63d2916725c3c56ef2e414",
+      "description": "author-side regression for root, checkout-root, empty, traversal, absolute, missing-parent, and existing output targets"
+    }
+  ],
+  "external_artifacts": [],
+  "key_results": {
+    "n_at_100000": 138069,
+    "aggregate_certificate_digest": "sha256:51ea54622041ff74f1bdb18942f2bc5165292dce9a9547f81553cc04c4482567",
+    "aggregate_digest_reproduced_by": "5 executions: global and priority on host 1 before instrumentation, global and priority on host 1 after instrumentation, priority on host 2",
+    "hardy_z_evaluations_global": 1441117,
+    "hardy_z_evaluations_priority": 849268,
+    "initial_grid_evaluations": 692100,
+    "initial_grid_zeros_bracketed": 137491,
+    "refinement_zeros_bracketed": 578,
+    "max_precision_bits_used": 64,
+    "max_bisection_depth_used": 3
+  },
+  "environment": {
+    "python": "3.12.3",
+    "python_flint": "0.9.0",
+    "platform": "Linux-6.8.0-71-generic-x86_64-with-glibc2.39",
+    "note": "both hosts ran byte-identical software stacks, so the cross-host repeat tests determinism only and carries no environmental diversity"
+  },
+  "author_fix_checks": {
+    "scope": "Author-side explorer safety regression only; this is not independent verification, reproduction, or falsification.",
+    "result_commit": "5363e59eaa0d7d29e541f49605992957de019910",
+    "command": "./code/test_run_range_safety.sh",
+    "exit_code": 0,
+    "unsafe_target_cases": [
+      {"case": "filesystem_root", "argument": "/", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "root_parent_new", "argument": "run-range-safety-must-not-create from /", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "checkout_root", "argument": "the exact checkout root", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "empty", "argument": "", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "dot", "argument": ".", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "dotdot", "argument": "..", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "traversal", "argument": "nested/../escape", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "absolute_new", "argument": "an absolute nonexistent path", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "missing_parent", "argument": "missing/child", "exit_code": 64, "sentinels_preserved": true},
+      {"case": "existing_directory", "argument": "an existing directory containing a sentinel", "exit_code": 64, "sentinels_preserved": true}
+    ]
+  },
+  "deterministic": true,
+  "random_seeds": [],
+  "known_gaps": [
+    "The Path A count comes from a single implementation, arb.zeta_nzeros. No independent counting method was run. mpmath does not qualify because Arb's zero counting descends algorithmically from the same Arias de Reyna implementation.",
+    "Paths A and B share one zeta implementation, so a defect inside Arb's zeta could move both together.",
+    "Arb ball validity is assumed, not verified. If an enclosure is unsound the claim is void.",
+    "Sign-change brackets are recorded; no zero ordinate is claimed to any stated accuracy.",
+    "Block height 1000 was not varied. Re-tiling at height 500 or 2000 to confirm the same total is not yet done.",
+    "The measured 79 percent refinement saving is a measurement at height 1e5 only, where the precision ladder never escalated past its first rung and bisection never went below depth 3. It is not an extrapolation to larger heights.",
+    "No large artifact required an external content-addressed pointer; the package remains below the 256 KB claim budget."
+  ]
+}
