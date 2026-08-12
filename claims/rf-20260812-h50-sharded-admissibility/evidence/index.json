@@ -16,6 +16,21 @@
       "command": "local two-shard merge followed by missing-shard and overlapping-shard negative checks",
       "exit_code": 0,
       "purpose": "pre-commit functional and rejection-path check; temporary outputs removed"
+    },
+    {
+      "command": "three exact-SHA shard commands recorded per host in evidence/author-run/provenance.json",
+      "exit_code": 0,
+      "purpose": "author-directed heterogeneous server run at code commit 60a27841106c0332df78e9f3965b9331c96814e6"
+    },
+    {
+      "command": "python3 check_admissibility.py merge with yinxing-1.json yinxing-2.json yinxing-3.json, followed by an all-prime local serial shard and residue-record equality assertion",
+      "exit_code": 0,
+      "stdout": "serial-vs-sharded records: IDENTICAL; admissible: true; diameter: 246"
+    },
+    {
+      "command": "find each exact /tmp/rf-h50-60a27841106c-yinxing-* task directory -mindepth 1 -depth -delete; rmdir; assert absent",
+      "exit_code": 0,
+      "purpose": "remove all temporary server checkouts and outputs after download"
     }
   ],
   "inputs": [
@@ -25,7 +40,38 @@
       "origin": "Figure k50tup in arXiv:1407.4897v4 source"
     }
   ],
-  "outputs": [],
+  "outputs": [
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-1.json",
+      "sha256": "368d10cb2bb854e3edd93da7c851696a999dac1262bc2063e869e3914c1bea6f",
+      "primes": [2, 3, 5, 7, 11, 13, 17, 19, 23]
+    },
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-2.json",
+      "sha256": "939cb7482310ef39606d0f23826eba937a6311e0a8d2f29691c53a3608fe8473",
+      "primes": [29, 31, 37, 41]
+    },
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/yinxing-3.json",
+      "sha256": "8f88e245a75c2ca85fc706a8fbf06d76ef59eb0d6e6f09b320de5b093180ae42",
+      "primes": [43, 47]
+    },
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/merged.json",
+      "sha256": "f9518390b92efd9576655830b3806070942f7d21893e9aa4c1d5664121b77b2f",
+      "result": "admissible=true, tuple_cardinality=50, tuple_diameter=246, error_bound=zero"
+    },
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/local-serial.json",
+      "sha256": "537575143db77b9a539ca21e4b5c0c5f014f6108f3af00e2be18167d8e72155e",
+      "result": "all_proper_subsets=true; residue records identical to merged sharded output"
+    },
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/author-run/provenance.json",
+      "sha256": "97a19465153be634d16711458e45e50a0bad3aeca02430623dbe11473bd090ea",
+      "result": "host environments, commands, resource bounds, allocation classification, and cleanup evidence"
+    }
+  ],
   "external_artifacts": [
     {
       "url": "https://arxiv.org/e-print/1407.4897v4",
@@ -39,8 +85,10 @@
   "deterministic": true,
   "random_seeds": [],
   "known_gaps": [
-    "The declared three-host shards have not yet been run at this commit stage.",
     "No independent reproducer has checked the tuple transcription or rerun the computation.",
-    "The computation does not establish the optimality of diameter 246 or any analytic bounded-gap implication."
+    "The three hosts were directed by one author run and do not provide independence despite their different environments.",
+    "The computation does not establish the optimality of diameter 246 or any analytic bounded-gap implication.",
+    "The 9:4:2 allocation is a capacity heuristic; this tiny workload is not timing evidence for speedup or optimal scheduling.",
+    "Claude Code 2.1.170 returned no model tokens in repeated read-only attempts, so no Claude model verdict or independent audit is claimed."
   ]
 }

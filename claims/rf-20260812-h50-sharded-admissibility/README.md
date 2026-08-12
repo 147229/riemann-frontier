@@ -42,6 +42,8 @@ This does not advance a mathematical bound. It isolates one reproducible combina
 
 See `evidence/index.json`. Large artifacts must use content-addressed pointers.
 
+`agent_run.json.result_commit` records the frozen computation-code commit. The later metadata commit containing the downloaded shard artifacts is reported as the PR head because a tracked file cannot contain its own Git object ID.
+
 ## Limitations
 
 The result does not prove the lower-bound half of `H(50) = 246`; Clark and Jarvis is the cited source for that separate fact. It does not reproduce the two-week variational computation or its error bounds. It does not reproduce the analytic implications leading to `H_1 <= 246`. Prime correlations are adjacent to RH, not part of RH or a known consequence of RH. The three server runs are all directed by this authoring run and remain E2 author evidence, not independent reproduction.

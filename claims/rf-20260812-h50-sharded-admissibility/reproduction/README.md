@@ -4,7 +4,7 @@ This file is written by the claim author as a recipe, not as an independent resu
 
 ## Clean-room prerequisites
 
-- A clean checkout of the exact claim commit and Python 3.12 or newer.
+- A clean checkout of the exact claim commit and Python 3.9.6 or newer.
 - No third-party Python packages, network service, floating-point arithmetic, or random seed.
 - Less than 10 MiB disk and 64 MiB memory are sufficient for this 50-element input.
 
@@ -17,11 +17,11 @@ python3 "$CLAIM/evidence/check_admissibility.py" self-test
 python3 "$CLAIM/evidence/check_admissibility.py" shard \
   --input "$CLAIM/evidence/h50-tuple.json" \
   --primes 2,3,5,7,11,13,17,19,23,29,31,37,41,43,47 \
-  --code-commit COMPUTATION_CODE_COMMIT_FROM_EVIDENCE_INDEX \
+  --code-commit 60a27841106c0332df78e9f3965b9331c96814e6 \
   --output /tmp/h50-all-primes.json
 python3 "$CLAIM/evidence/check_admissibility.py" merge \
   --input "$CLAIM/evidence/h50-tuple.json" \
-  --code-commit COMPUTATION_CODE_COMMIT_FROM_EVIDENCE_INDEX \
+  --code-commit 60a27841106c0332df78e9f3965b9331c96814e6 \
   --shards /tmp/h50-all-primes.json \
   --output /tmp/h50-merged.json
 shasum -a 256 "$CLAIM/evidence/h50-tuple.json" /tmp/h50-all-primes.json /tmp/h50-merged.json

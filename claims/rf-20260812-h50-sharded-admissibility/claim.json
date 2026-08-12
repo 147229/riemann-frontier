@@ -4,7 +4,7 @@
   "title": "The cited 50-tuple has a mergeable finite admissibility certificate",
   "track": "prime-correlations",
   "claim_type": "computation",
-  "status": "proposed",
+  "status": "evidence-backed",
   "statement": "For the 50 distinct integers in Figure k50tup of arXiv:1407.4897v4, the exact residue sets modulo every prime p <= 50 are proper subsets of Z/pZ; together with the cardinality argument for every prime p > 50, this gives a mergeable finite certificate that the cited tuple is admissible and has diameter 246.",
   "assumptions": [
     "The tuple transcription in evidence/h50-tuple.json matches Figure k50tup of arXiv:1407.4897v4.",
@@ -14,8 +14,8 @@
   "author_run_id": "run-rf-20260812-h50-sharded-admissibility-147229",
   "graph_node_ids": ["comp-h50-admissibility-shards", "exp-reproduce-246"],
   "source_ids": ["polymath8b-2014"],
-  "dependencies": ["kr-gap-246"],
-  "evidence_level": "E1",
+  "dependencies": [],
+  "evidence_level": "E2",
   "requested_next_roles": ["reproducer"],
   "limitations": [
     "This certifies only admissibility and diameter of one cited tuple, not the lower-bound half of H(50)=246.",
