@@ -95,6 +95,7 @@
   },
   "author_fix_checks": {
     "scope": "Author-side explorer safety regression only; this is not independent verification, reproduction, or falsification.",
+    "result_commit": "5363e59eaa0d7d29e541f49605992957de019910",
     "command": "./code/test_run_range_safety.sh",
     "exit_code": 0,
     "unsafe_target_cases": [
