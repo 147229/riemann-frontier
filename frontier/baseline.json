@@ -31,11 +31,18 @@
     },
     {
       "id": "weighted-distribution-66-107",
-      "statement": "A triply well-factorable weighted setting reaches level of distribution 66/107 for primes.",
-      "classification": "theorem-baseline",
+      "statement": "Historical baseline: a triply well-factorable weighted setting reaches level of distribution 66/107 for primes.",
+      "classification": "superseded-theorem-baseline",
       "source_ids": ["lichtman-2023-distribution"],
-      "scope_warning": "Do not substitute this weighted estimate into bounded-gap machinery without checking every compatibility hypothesis."
+      "superseded_by": "weighted-distribution-5-8",
+      "scope_warning": "This theorem remains valid but is no longer the encoded exponent boundary for the same weight class."
+    },
+    {
+      "id": "weighted-distribution-5-8",
+      "statement": "For every fixed nonzero residue a and every epsilon > 0, Pascadi Theorem 1.3(i) gives exponent of distribution 5/8 - epsilon for primes with triply-well-factorable weights.",
+      "classification": "theorem-baseline",
+      "source_ids": ["pascadi-2025-distribution"],
+      "scope_warning": "The paper's direct twin-prime application is an upper bound for the counting function. It does not by itself improve H_1 <= 246, prove infinitely many twin primes, or connect the result to RH."
     }
   ]
 }
-

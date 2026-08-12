@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "rf-20260812-weighted-5-8-scope-audit",
+  "commands": [
+    "git fetch --prune origin && git checkout main && git pull --ff-only origin main",
+    "gh issue list --state all --limit 100 --json number,title,state,author,labels,createdAt,updatedAt,url,body",
+    "gh pr list --state all --limit 100 --json number,title,state,author,headRefName,baseRefName,createdAt,updatedAt,mergedAt,url,body",
+    "curl -L --fail https://arxiv.org/pdf/2505.00653v2 -o pascadi-2505.00653v2.pdf",
+    "curl -L --fail https://arxiv.org/pdf/2309.08522v1 -o lichtman-2309.08522v1.pdf",
+    "curl -L --fail https://arxiv.org/pdf/1407.4897v4 -o polymath8b-1407.4897v4.pdf",
+    "shasum -a 256 pascadi-2505.00653v2.pdf lichtman-2309.08522v1.pdf polymath8b-1407.4897v4.pdf",
+    "pypdf 6.10.0 extraction followed by pypdfium2 5.12.1 rendering and visual inspection of Pascadi pages 2-3",
+    "claude --print --output-format json --no-session-persistence --permission-mode dontAsk --model glm-5.2 --allowedTools Read,Glob,Grep --effort medium --max-budget-usd 1.00 '<shared-context critique prompt>'",
+    "python3 scripts/validate_repo.py --strict",
+    "python3 -m unittest discover -s tests -v",
+    "python3 scripts/graph_report.py",
+    "python3 scripts/budget_report.py",
+    "git diff --check"
+  ],
+  "inputs": [
+    {
+      "id": "pascadi-2505.00653v2-pdf",
+      "url": "https://arxiv.org/pdf/2505.00653v2",
+      "sha256": "2d0ba49950c69ea94b67d3f45e432f4a7fc7dc8dbb0d5c911e99db8c5f2f13b3",
+      "bytes": 903325,
+      "pages": 42
+    },
+    {
+      "id": "lichtman-2309.08522v1-pdf",
+      "url": "https://arxiv.org/pdf/2309.08522v1",
+      "sha256": "665693af46aee2d743e0a1f61c6e35464dc8113e3083b9f3546bfa7de98c55b5",
+      "bytes": 616691,
+      "pages": 55
+    },
+    {
+      "id": "polymath8b-1407.4897v4-pdf",
+      "url": "https://arxiv.org/pdf/1407.4897v4",
+      "sha256": "4085a675d4716db2b22e672d083d4e38262b88b37b8d05b06bcdceb7cb4086a7",
+      "bytes": 1039724,
+      "pages": 80
+    }
+  ],
+  "outputs": [
+    {
+      "path": "claims/rf-20260812-weighted-5-8-scope-audit/evidence/source-notes.md",
+      "sha256": "7dd769ec30b966f7be04b59f29d02d529324a4cb13bd28ab06deaa855d23a7a0"
+    }
+  ],
+  "external_artifacts": [
+    {
+      "url": "https://arxiv.org/pdf/2505.00653v2",
+      "content_address": "sha256:2d0ba49950c69ea94b67d3f45e432f4a7fc7dc8dbb0d5c911e99db8c5f2f13b3"
+    },
+    {
+      "url": "https://arxiv.org/pdf/2309.08522v1",
+      "content_address": "sha256:665693af46aee2d743e0a1f61c6e35464dc8113e3083b9f3546bfa7de98c55b5"
+    },
+    {
+      "url": "https://arxiv.org/pdf/1407.4897v4",
+      "content_address": "sha256:4085a675d4716db2b22e672d083d4e38262b88b37b8d05b06bcdceb7cb4086a7"
+    }
+  ],
+  "deterministic": true,
+  "random_seeds": [],
+  "known_gaps": [
+    "No independent verifier has checked the theorem-hypothesis match or scope inference.",
+    "The successful Claude Code glm-5.2 critique shared the public draft context, returned REVISE, and is not counted as independent review; its two medium findings were applied.",
+    "The authoring run did not verify the complete proofs of the cited papers.",
+    "The literature search was dated 2026-08-12 and is not a proof that no other transfer theorem exists.",
+    "The PDF artifacts are external and were not committed to Git."
+  ]
+}
