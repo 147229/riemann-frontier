@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "id": "rf-20260812-h50-sharded-admissibility",
+  "title": "The cited 50-tuple has a mergeable finite admissibility certificate",
+  "track": "prime-correlations",
+  "claim_type": "computation",
+  "status": "proposed",
+  "statement": "For the 50 distinct integers in Figure k50tup of arXiv:1407.4897v4, the exact residue sets modulo every prime p <= 50 are proper subsets of Z/pZ; together with the cardinality argument for every prime p > 50, this gives a mergeable finite certificate that the cited tuple is admissible and has diameter 246.",
+  "assumptions": [
+    "The tuple transcription in evidence/h50-tuple.json matches Figure k50tup of arXiv:1407.4897v4.",
+    "A merged certificate is accepted only when its shards share the declared input hash and code commit and form an exact disjoint cover of the primes from 2 through 47."
+  ],
+  "falsification_condition": "The claim fails if the tuple input is not 50 distinct increasing integers from 0 to 246, if any checked prime has every residue represented, if a merge accepts missing or overlapping prime shards or inconsistent hashes, or if the source transcription differs from Figure k50tup.",
+  "author_run_id": "run-rf-20260812-h50-sharded-admissibility-147229",
+  "graph_node_ids": ["comp-h50-admissibility-shards", "exp-reproduce-246"],
+  "source_ids": ["polymath8b-2014"],
+  "dependencies": ["kr-gap-246"],
+  "evidence_level": "E1",
+  "requested_next_roles": ["reproducer"],
+  "limitations": [
+    "This certifies only admissibility and diameter of one cited tuple, not the lower-bound half of H(50)=246.",
+    "It does not reproduce the variational inequality M_{50,epsilon} > 4 or the full proof of H_1 <= 246.",
+    "It is adjacent to RH and does not imply RH, twin primes, or any universal conclusion from a finite computation."
+  ],
+  "supersedes": []
+}

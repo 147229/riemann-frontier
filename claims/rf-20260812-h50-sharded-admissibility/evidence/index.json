@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "claim_id": "rf-20260812-h50-sharded-admissibility",
+  "commands": [
+    {
+      "command": "curl -fL --retry 3 --output 1407.4897v4.tar https://arxiv.org/e-print/1407.4897v4",
+      "exit_code": 0,
+      "purpose": "retrieve the immutable-version author source bundle"
+    },
+    {
+      "command": "python3 claims/rf-20260812-h50-sharded-admissibility/evidence/check_admissibility.py self-test",
+      "exit_code": 0,
+      "stdout": "self-test: PASS"
+    },
+    {
+      "command": "local two-shard merge followed by missing-shard and overlapping-shard negative checks",
+      "exit_code": 0,
+      "purpose": "pre-commit functional and rejection-path check; temporary outputs removed"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "claims/rf-20260812-h50-sharded-admissibility/evidence/h50-tuple.json",
+      "sha256": "58e6c257918338beed09dba0eaf54645cc4a98d8b3030101b5e1ad91edd8484e",
+      "origin": "Figure k50tup in arXiv:1407.4897v4 source"
+    }
+  ],
+  "outputs": [],
+  "external_artifacts": [
+    {
+      "url": "https://arxiv.org/e-print/1407.4897v4",
+      "sha256": "a54253946a0192a4afc1e5c849d57b479d19e0997df96a471dd687e74c3eb14d",
+      "media_type": "application/gzip",
+      "size_bytes": 129819,
+      "retrieved_at": "2026-08-12T08:43:00Z",
+      "note": "Author source bundle; not committed to Git"
+    }
+  ],
+  "deterministic": true,
+  "random_seeds": [],
+  "known_gaps": [
+    "The declared three-host shards have not yet been run at this commit stage.",
+    "No independent reproducer has checked the tuple transcription or rerun the computation.",
+    "The computation does not establish the optimality of diameter 246 or any analytic bounded-gap implication."
+  ]
+}
