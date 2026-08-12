@@ -7,13 +7,23 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
 CLAIM_ID = "rf-20260812-h50-sharded-admissibility"
 SCHEMA_VERSION = "1.0.0"
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
+MERGE_CONTRACT_CASES = (
+    "positive",
+    "missing-cover",
+    "overlap",
+    "cross-commit",
+    "cross-input",
+    "altered-record",
+)
 
 
 def canonical_bytes(value: Any) -> bytes:
@@ -184,17 +194,121 @@ def merge_shards(input_path: Path, code_commit: str, shard_paths: list[Path], ou
     write_json(output_path, artifact)
 
 
-def self_test() -> None:
-    assert primes_up_to(1) == []
-    assert primes_up_to(10) == [2, 3, 5, 7]
-    assert residue_record([0, 2], 2)["proper_subset"] is True
-    assert residue_record([0, 1], 2)["proper_subset"] is False
+def require_test(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+
+def run_merge_cli(
+    input_path: Path, code_commit: str, shard_paths: list[Path], output_path: Path
+) -> subprocess.CompletedProcess[str]:
+    command = [
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "merge",
+        "--input",
+        str(input_path),
+        "--code-commit",
+        code_commit,
+        "--shards",
+        *(str(path) for path in shard_paths),
+        "--output",
+        str(output_path),
+    ]
+    return subprocess.run(command, text=True, capture_output=True, check=False)
+
+
+def self_test(case: str) -> None:
+    require_test(primes_up_to(1) == [], "prime enumeration below 2 failed")
+    require_test(primes_up_to(10) == [2, 3, 5, 7], "prime enumeration failed")
+    require_test(
+        residue_record([0, 2], 2)["proper_subset"] is True,
+        "proper-subset positive control failed",
+    )
+    require_test(
+        residue_record([0, 1], 2)["proper_subset"] is False,
+        "full-cover negative control failed",
+    )
     try:
         validate_input({"schema_version": SCHEMA_VERSION, "tuple": list(range(50))})
     except ValueError as exc:
-        assert "maximum 246" in str(exc)
+        require_test("maximum 246" in str(exc), "unexpected invalid-tuple error")
     else:
         raise AssertionError("invalid tuple was accepted")
+
+    input_path = Path(__file__).with_name("h50-tuple.json")
+    code_commit = "0" * 40
+    expected_primes = primes_up_to(50)
+    missing_error = f"ERROR: shards do not exactly cover required primes {expected_primes}"
+    expected = {
+        "positive": (0, ""),
+        "missing-cover": (1, missing_error),
+        "overlap": (1, "ERROR: shard prime sets overlap"),
+        "cross-commit": (1, "ERROR: shard field code_commit mismatch"),
+        "cross-input": (1, "ERROR: shard field input_sha256 mismatch"),
+        "altered-record": (1, "ERROR: shard residue record mismatch"),
+    }
+    selected = MERGE_CONTRACT_CASES if case == "all" else (case,)
+
+    with tempfile.TemporaryDirectory(prefix="rf-h50-self-test-") as raw_tmp:
+        tmp = Path(raw_tmp)
+        left = tmp / "left.json"
+        right = tmp / "right.json"
+        overlap = tmp / "overlap.json"
+        make_shard(input_path, "2,3,5,7,11,13,17,19,23", code_commit, left)
+        make_shard(input_path, "29,31,37,41,43,47", code_commit, right)
+        make_shard(input_path, "23,29,31,37,41,43,47", code_commit, overlap)
+
+        cross_commit = tmp / "cross-commit.json"
+        cross_commit_data = load_json(right)
+        cross_commit_data["code_commit"] = "1" * 40
+        write_json(cross_commit, cross_commit_data)
+
+        cross_input = tmp / "cross-input.json"
+        cross_input_data = load_json(right)
+        cross_input_data["input_sha256"] = "0" * 64
+        write_json(cross_input, cross_input_data)
+
+        altered_record = tmp / "altered-record.json"
+        altered_record_data = load_json(right)
+        altered_record_data["records"][0]["residue_count"] += 1
+        write_json(altered_record, altered_record_data)
+
+        shards_by_case = {
+            "positive": [left, right],
+            "missing-cover": [left],
+            "overlap": [left, overlap],
+            "cross-commit": [left, cross_commit],
+            "cross-input": [left, cross_input],
+            "altered-record": [left, altered_record],
+        }
+
+        for case_name in selected:
+            output = tmp / f"{case_name}-merged.json"
+            completed = run_merge_cli(input_path, code_commit, shards_by_case[case_name], output)
+            expected_exit, expected_error = expected[case_name]
+            actual_error = completed.stderr.rstrip("\n")
+            require_test(
+                completed.returncode == expected_exit,
+                f"{case_name}: merge exit {completed.returncode}, expected {expected_exit}",
+            )
+            require_test(
+                actual_error == expected_error,
+                f"{case_name}: stderr {actual_error!r}, expected {expected_error!r}",
+            )
+            require_test(completed.stdout == "", f"{case_name}: unexpected merge stdout")
+            if case_name == "positive":
+                merged = load_json(output)
+                require_test(merged.get("admissible") is True, "positive merge was not admissible")
+                require_test(
+                    merged.get("checked_primes") == expected_primes,
+                    "positive merge did not cover the required primes",
+                )
+            print(
+                f"merge-contract {case_name}: PASS "
+                f"(merge_exit_code={completed.returncode}, "
+                f"expected_error={json.dumps(expected_error)})"
+            )
     print("self-test: PASS")
 
 
@@ -211,7 +325,10 @@ def build_parser() -> argparse.ArgumentParser:
     merge.add_argument("--code-commit", required=True)
     merge.add_argument("--shards", required=True, nargs="+", type=Path)
     merge.add_argument("--output", required=True, type=Path)
-    subparsers.add_parser("self-test")
+    self_test_parser = subparsers.add_parser("self-test")
+    self_test_parser.add_argument(
+        "--case", choices=("all", *MERGE_CONTRACT_CASES), default="all"
+    )
     return parser
 
 
@@ -223,8 +340,8 @@ def main() -> int:
         elif args.command == "merge":
             merge_shards(args.input, args.code_commit, args.shards, args.output)
         else:
-            self_test()
-    except (OSError, ValueError, json.JSONDecodeError) as exc:
+            self_test(args.case)
+    except (AssertionError, OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
     return 0
