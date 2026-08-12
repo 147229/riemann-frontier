@@ -3,19 +3,26 @@
   "updated_at": "2026-08-12",
   "nodes": [
     {"id": "goal-rh-frontier", "type": "root-goal", "title": "Advance the verifiable frontier around RH", "status": "active", "source_ids": []},
-    {"id": "q-rh-zero-location", "type": "question", "title": "Why must every nontrivial zeta zero have real part 1/2?", "status": "open", "source_ids": ["clay-rh-overview"]},
+    {"id": "q-rh-zero-location", "type": "question", "title": "Why must every nontrivial zeta zero have real part 1/2?", "status": "open", "source_ids": ["clay-rh-overview"], "if_resolved": {"actionable": false, "unlocks": [], "moves_baseline": ["rh-open", "rh-prime-error", "rh-equiv-lambda-equals-zero"], "note": "This is the root question, not a work item. It is marked non-actionable so that the frontier queue ranks its decompositions instead of trivially returning RH itself."}},
     {"id": "kr-rh-prime-error", "type": "known-result", "title": "RH and the square-root-scale prime-counting error", "status": "established", "source_ids": ["bombieri-official-rh"]},
     {"id": "track-rh-computation", "type": "method", "title": "Rigorous finite verification of zeta zeros", "status": "active", "source_ids": ["clay-rh-overview"]},
-    {"id": "q-fixed-shift-correlation", "type": "question", "title": "Control fixed-shift two-point prime correlations", "status": "open", "source_ids": []},
-    {"id": "q-twin-primes", "type": "question", "title": "Are there infinitely many prime pairs p, p+2?", "status": "open", "source_ids": ["maynard-2015-small-gaps"]},
+    {"id": "q-fixed-shift-correlation", "type": "question", "title": "Control fixed-shift two-point prime correlations", "status": "open", "source_ids": [], "if_resolved": {"unlocks": ["q-twin-primes"], "moves_baseline": ["weighted-distribution-5-8"], "note": "Adjacent track. Resolving it does not move any RH baseline; the charter keeps it to mark what one-point prime information cannot control."}},
+    {"id": "q-twin-primes", "type": "question", "title": "Are there infinitely many prime pairs p, p+2?", "status": "open", "source_ids": ["maynard-2015-small-gaps"], "if_resolved": {"unlocks": [], "moves_baseline": ["bounded-gap-246", "geh-gap-6"], "note": "Adjacent to RH and not a component of it. Listed so that effort spent here is visibly not RH work."}},
     {"id": "kr-gap-246", "type": "known-result", "title": "Unconditional H_1 <= 246 baseline", "status": "established", "source_ids": ["polymath8b-2014", "polymath8-retrospective"]},
     {"id": "kr-geh-gap-6", "type": "known-result", "title": "Conditional GEH baseline H_1 <= 6", "status": "conditional", "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"]},
-    {"id": "obs-sieve-parity", "type": "obstruction", "title": "Parity barrier in sieve methods", "status": "active", "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"]},
+    {"id": "obs-sieve-parity", "type": "obstruction", "title": "Parity barrier in sieve methods", "status": "active", "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"], "if_resolved": {"unlocks": ["q-twin-primes"], "moves_baseline": ["geh-gap-6"], "note": "Removing the parity barrier would let the same sieve framework pass H_1 = 6 toward 2. It is registered as an obstruction, not as an open question, because no route past it is currently proposed here."}},
     {"id": "kr-function-field-twins", "type": "known-result", "title": "Quantitative twin-prime analogue over selected function fields", "status": "established", "source_ids": ["sawin-shusterman-2022"]},
     {"id": "kr-weighted-66-107", "type": "known-result", "title": "Triply well-factorable distribution level 66/107", "status": "superseded", "source_ids": ["lichtman-2023-distribution"]},
     {"id": "kr-weighted-5-8", "type": "known-result", "title": "Triply well-factorable distribution exponent 5/8 - epsilon", "status": "established", "source_ids": ["pascadi-2025-distribution"]},
     {"id": "exp-reproduce-246", "type": "experiment", "title": "Reproduce the certified optimization layer behind 246", "status": "proposed", "source_ids": ["polymath8b-2014"]},
-    {"id": "comp-blockwise-zeros-1e5", "type": "computation", "title": "Block-decomposed certificate that all zeros to height 1e5 are simple and on the line", "status": "evidence-backed", "source_ids": ["flint-acb-dirichlet-docs", "turing-1953-zeta-calculations", "platt-trudgian-2021-rh-height"]}
+    {"id": "comp-blockwise-zeros-1e5", "type": "computation", "title": "Block-decomposed certificate that all zeros to height 1e5 are simple and on the line", "status": "evidence-backed", "source_ids": ["flint-acb-dirichlet-docs", "turing-1953-zeta-calculations", "platt-trudgian-2021-rh-height"]},
+    {"id": "kr-critical-line-5-12", "type": "known-result", "title": "Unconditional proportion of zeros on the critical line exceeds 5/12", "status": "established", "source_ids": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"]},
+    {"id": "kr-zero-density-30-13", "type": "known-result", "title": "Zero-density exponent 30/13 near sigma = 3/4", "status": "established", "source_ids": ["guth-maynard-2026-large-values"]},
+    {"id": "kr-dbn-lambda-nonneg", "type": "known-result", "title": "The de Bruijn-Newman constant satisfies Lambda >= 0", "status": "established", "source_ids": ["rodgers-tao-2020-dbn-nonnegative"]},
+    {"id": "kr-dbn-lambda-upper-0-22", "type": "known-result", "title": "Unconditional upper bound Lambda <= 0.22", "status": "established", "source_ids": ["polymath15-2019-dbn-upper-bound"]},
+    {"id": "q-dbn-lambda-zero", "type": "question", "title": "Is the de Bruijn-Newman constant equal to 0?", "status": "open", "source_ids": ["rodgers-tao-2020-dbn-nonnegative", "polymath15-2019-dbn-upper-bound"], "if_resolved": {"unlocks": ["q-rh-zero-location"], "moves_baseline": ["rh-equiv-lambda-equals-zero", "de-bruijn-newman-upper-0-22", "rh-open"], "note": "Equivalent to RH by the equivalence RH <=> Lambda <= 0 together with the theorem Lambda >= 0. Registered because it is the narrowest fully quantitative form of RH in this repository: one real number known to lie in [0, 0.22]. Being equivalent to RH, it is exactly as hard; the value is that partial work here is measurable."}},
+    {"id": "q-improve-critical-line-proportion", "type": "question", "title": "Can the unconditional proportion of zeros on the critical line be pushed above 5/12?", "status": "open", "source_ids": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"], "if_resolved": {"unlocks": [], "moves_baseline": ["critical-line-proportion-5-12"], "note": "A strictly larger unconditional proportion moves the registered baseline. This does not approach RH by itself: the mollifier method produces a positive proportion and cannot exclude off-line zeros, so proportion 1 is not reachable this way."}},
+    {"id": "q-density-hypothesis-exponent-2", "type": "question", "title": "Can the zero-density exponent be reduced from 30/13 toward the density hypothesis exponent 2?", "status": "open", "source_ids": ["guth-maynard-2026-large-values", "tao-trudgian-yang-antedb"], "if_resolved": {"unlocks": [], "moves_baseline": ["zero-density-exponent-30-13"], "note": "The open interval on the exponent is [2, 30/13). RH implies the density hypothesis but the density hypothesis does not imply RH, so reaching 2 would not settle RH. The sigma-dependent optimized picture is tracked live in the ANTEDB and must be consulted before any current-best language is used."}}
   ],
   "edges": [
     {"from": "goal-rh-frontier", "to": "q-rh-zero-location", "type": "decomposes-into", "evidence": ["governance/root-goal.json"]},
@@ -34,6 +41,15 @@
     {"from": "kr-weighted-5-8", "to": "kr-gap-246", "type": "adjacent-to", "evidence": ["frontier/baseline.json"]},
     {"from": "exp-reproduce-246", "to": "kr-gap-246", "type": "depends-on", "evidence": ["polymath8b-2014"]},
     {"from": "comp-blockwise-zeros-1e5", "to": "q-rh-zero-location", "type": "verifies-finite-range", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]},
-    {"from": "comp-blockwise-zeros-1e5", "to": "track-rh-computation", "type": "depends-on", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]}
+    {"from": "comp-blockwise-zeros-1e5", "to": "track-rh-computation", "type": "depends-on", "evidence": ["claims/rf-20260812-blockwise-zeta-zero-certificate/claim.json"]},
+    {"from": "q-dbn-lambda-zero", "to": "q-rh-zero-location", "type": "equivalent-to", "evidence": ["rodgers-tao-2020-dbn-nonnegative", "polymath15-2019-dbn-upper-bound"]},
+    {"from": "kr-dbn-lambda-nonneg", "to": "q-dbn-lambda-zero", "type": "narrows", "evidence": ["rodgers-tao-2020-dbn-nonnegative"]},
+    {"from": "kr-dbn-lambda-upper-0-22", "to": "q-dbn-lambda-zero", "type": "narrows", "evidence": ["polymath15-2019-dbn-upper-bound"]},
+    {"from": "kr-dbn-lambda-upper-0-22", "to": "track-rh-computation", "type": "depends-on", "evidence": ["polymath15-2019-dbn-upper-bound"]},
+    {"from": "kr-critical-line-5-12", "to": "q-improve-critical-line-proportion", "type": "narrows", "evidence": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"]},
+    {"from": "kr-critical-line-5-12", "to": "q-rh-zero-location", "type": "narrows", "evidence": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"]},
+    {"from": "kr-zero-density-30-13", "to": "q-density-hypothesis-exponent-2", "type": "narrows", "evidence": ["guth-maynard-2026-large-values"]},
+    {"from": "q-density-hypothesis-exponent-2", "to": "q-rh-zero-location", "type": "adjacent-to", "evidence": ["docs/research-charter.md"]},
+    {"from": "q-improve-critical-line-proportion", "to": "q-rh-zero-location", "type": "adjacent-to", "evidence": ["docs/research-charter.md"]}
   ]
 }

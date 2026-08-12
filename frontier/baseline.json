@@ -5,18 +5,21 @@
   "baselines": [
     {
       "id": "rh-open",
+      "track": "rh-zero-location",
       "statement": "The classical Riemann Hypothesis remains open: all nontrivial zeros of the Riemann zeta function are conjectured to have real part 1/2.",
       "classification": "open-problem",
       "source_ids": ["clay-rh-overview", "bombieri-official-rh"]
     },
     {
       "id": "rh-prime-error",
+      "track": "rh-equivalent-criteria",
       "statement": "RH is equivalent to a square-root-scale error term for prime counting of the form pi(x) = Li(x) + O(sqrt(x) log x).",
       "classification": "equivalent-criterion-summary",
       "source_ids": ["bombieri-official-rh"]
     },
     {
       "id": "bounded-gap-246",
+      "track": "prime-correlations",
       "statement": "The encoded current unconditional small-gap baseline is H_1 <= 246.",
       "classification": "theorem-baseline",
       "source_ids": ["polymath8b-2014", "polymath8-retrospective"],
@@ -24,6 +27,7 @@
     },
     {
       "id": "geh-gap-6",
+      "track": "prime-correlations",
       "statement": "Under the generalized Elliott-Halberstam conjecture, the encoded sieve baseline is H_1 <= 6.",
       "classification": "conditional-result",
       "source_ids": ["polymath8b-2014", "tao-polymath8b-summary"],
@@ -31,6 +35,7 @@
     },
     {
       "id": "weighted-distribution-66-107",
+      "track": "prime-correlations",
       "statement": "Historical baseline: a triply well-factorable weighted setting reaches level of distribution 66/107 for primes.",
       "classification": "superseded-theorem-baseline",
       "source_ids": ["lichtman-2023-distribution"],
@@ -39,10 +44,69 @@
     },
     {
       "id": "weighted-distribution-5-8",
+      "track": "prime-correlations",
       "statement": "For every fixed nonzero residue a and every epsilon > 0, Pascadi Theorem 1.3(i) gives exponent of distribution 5/8 - epsilon for primes with triply-well-factorable weights.",
       "classification": "theorem-baseline",
       "source_ids": ["pascadi-2025-distribution"],
       "scope_warning": "The paper's direct twin-prime application is an upper bound for the counting function. It does not by itself improve H_1 <= 246, prove infinitely many twin primes, or connect the result to RH."
+    },
+    {
+      "id": "critical-line-proportion-5-12",
+      "track": "rh-zero-density",
+      "statement": "Unconditionally, more than 5/12 = 0.41666... of the nontrivial zeros of zeta lie on the critical line, by the Levinson-Conrey mollifier method as extended by Pratt, Robles, Zaharescu and Zeindler.",
+      "classification": "theorem-baseline",
+      "source_ids": ["pratt-robles-zaharescu-zeindler-2020-five-twelfths"],
+      "checked_on": "2026-08-12",
+      "open_gap": "RH asserts proportion 1. The unconditional proportion is above 5/12, so the open interval is (5/12, 1]. Any increase of the unconditional proportion moves this baseline; reaching 1 by this method alone is not expected, because the mollifier method bounds a positive proportion and does not exclude off-line zeros.",
+      "supersession_watch": "No superseding unconditional proportion for zeta was found in a 2026-08-12 arXiv scan. Adjacent 2025 work is either conditional (Baluyot-Goldston-Suriajaya-Turnage-Butterbaugh, arXiv:2501.14545, assumes a narrow-box hypothesis) or targets modular L-functions (Conrey-Farmer-Kwan-Lin-Turnage-Butterbaugh, arXiv:2508.11108).",
+      "verification_note": "Registered from the published abstract and Crossref metadata. The theorem numbering, hypotheses and the exact numerical proportion above 5/12 have not been checked against the paper body. A formalizer pass is requested before this figure is used inside a derivation.",
+      "scope_warning": "A positive proportion on the line is not evidence that the remaining zeros are on the line. This baseline does not bound how far off the line any zero can be."
+    },
+    {
+      "id": "zero-density-exponent-30-13",
+      "track": "rh-zero-density",
+      "statement": "Guth and Maynard deduce the zero-density estimate N(sigma, T) <= T^(30(1-sigma)/13 + o(1)) for the number of zeta zeros with real part at least sigma and imaginary part in [0, T], improving the exponent 12/5 of Ingham for the critical case near sigma = 3/4.",
+      "classification": "theorem-baseline",
+      "source_ids": ["guth-maynard-2026-large-values"],
+      "checked_on": "2026-08-12",
+      "open_gap": "30/13 = 2.3076... against Ingham's 12/5 = 2.4. The density hypothesis is the exponent 2; RH implies N(sigma, T) = 0 for sigma > 1/2. The open interval on this exponent is [2, 30/13).",
+      "supersession_watch": "The sigma-dependent optimized picture is tracked continuously in the ANTEDB, source tao-trudgian-yang-antedb, and further zero-density improvements are reported in arXiv:2501.16779v1 dated 2025-01-28. Consult the database before calling any exponent current best.",
+      "verification_note": "Registered from the published abstract and Crossref metadata. The abstract states the exponent without an explicit sigma range; the range of sigma over which 30(1-sigma)/13 is the better exponent has not been checked against the paper body.",
+      "scope_warning": "A zero-density estimate bounds how many zeros can lie off the critical line. It places no zero on the line and does not imply RH even in the limit exponent 2."
+    },
+    {
+      "id": "de-bruijn-newman-lower-0",
+      "track": "rh-equivalent-criteria",
+      "statement": "Rodgers and Tao prove Newman's conjecture: the de Bruijn-Newman constant satisfies Lambda >= 0.",
+      "classification": "theorem-baseline",
+      "source_ids": ["rodgers-tao-2020-dbn-nonnegative"],
+      "checked_on": "2026-08-12",
+      "open_gap": "This side is closed. Lambda >= 0 is a theorem and cannot be improved.",
+      "verification_note": "Registered from the published abstract and Crossref metadata.",
+      "scope_warning": "Lambda >= 0 is often described as saying RH is barely true if true. That is commentary, not a theorem: the bound is consistent with RH and with its failure."
+    },
+    {
+      "id": "de-bruijn-newman-upper-0-22",
+      "track": "rh-equivalent-criteria",
+      "statement": "Polymath15 proves the unconditional upper bound Lambda <= 0.22 for the de Bruijn-Newman constant, improving the bound Lambda < 1/2 of Ki, Kim and Lee.",
+      "classification": "theorem-baseline",
+      "source_ids": ["polymath15-2019-dbn-upper-bound"],
+      "checked_on": "2026-08-12",
+      "open_gap": "The open interval is 0 < Lambda <= 0.22. Any unconditional reduction of the upper bound moves this baseline. The paper also reports improvements conditional on further numerical verification of RH, which are not registered here because they are conditional.",
+      "supersession_watch": "No superseding unconditional upper bound was found in a 2026-08-12 arXiv scan of abs:\"de Bruijn-Newman\"; the most recent hit is arXiv:2602.20313v2 dated 2026-02-23, a certified negative result about the kernel's Polya frequency order, not a bound on Lambda.",
+      "verification_note": "Registered from the published abstract and Crossref metadata. The numerical verification height that Polymath15 relies on for 0.22, and its dependence on the Platt-Trudgian range, have not been checked against the paper body.",
+      "scope_warning": "0.22 is an upper bound on Lambda, not a measurement of it. Narrowing it is not partial evidence for RH; only reaching Lambda <= 0 would settle RH, and that is the whole problem."
+    },
+    {
+      "id": "rh-equiv-lambda-equals-zero",
+      "track": "rh-equivalent-criteria",
+      "statement": "RH is equivalent to Lambda <= 0, where Lambda is the de Bruijn-Newman constant. Both registered sources state this equivalence. Combined with the theorem Lambda >= 0, RH is equivalent to the single real equation Lambda = 0, and RH is false exactly when Lambda lies in the interval (0, 0.22].",
+      "classification": "equivalent-criterion-baseline",
+      "source_ids": ["rodgers-tao-2020-dbn-nonnegative", "polymath15-2019-dbn-upper-bound"],
+      "checked_on": "2026-08-12",
+      "open_gap": "This is the narrowest fully quantitative form of RH currently registered in this repository: one real number, known to lie in [0, 0.22], with RH equivalent to it being the left endpoint. Movement means an unconditional reduction of the upper bound, an unconditional positive lower bound (which would refute RH), or a new equivalent formulation with a strictly narrower certified interval.",
+      "verification_note": "The equivalence RH <=> Lambda <= 0 is attributed here to the two registered sources, each of which states it in its abstract; the original de Bruijn and Newman papers are not yet registered. The composition with Lambda >= 0 to give RH <=> Lambda = 0 is a two-line deduction from the two registered statements and is labelled as such, not as a new result.",
+      "scope_warning": "Reformulating RH as Lambda = 0 does not make it easier. It makes it measurable. Any claim that shrinking the interval [0, 0.22] constitutes progress toward proving RH must state which theorem carries that implication; none is registered here."
     }
   ]
 }

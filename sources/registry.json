@@ -153,6 +153,55 @@
       "kind": "peer-reviewed-paper",
       "supports": ["published-rigorous-verification-height"],
       "version_note": "Bull. London Math. Soc. 53 (2021) 792-797; metadata retrieved 2026-08-12 by Crossref; preprint arXiv:2004.09765v1 dated 2020-04-21"
+    },
+    {
+      "id": "pratt-robles-zaharescu-zeindler-2020-five-twelfths",
+      "title": "More than five-twelfths of the zeros of zeta are on the critical line",
+      "authors": ["K. Pratt", "N. Robles", "A. Zaharescu", "D. Zeindler"],
+      "url": "https://doi.org/10.1007/s40687-019-0199-8",
+      "doi": "10.1007/s40687-019-0199-8",
+      "kind": "peer-reviewed-paper",
+      "supports": ["critical-line-proportion-baseline"],
+      "version_note": "Res. Math. Sci. 7 (2020) article 2, issued 2019-12-06; metadata retrieved 2026-08-12 by Crossref; preprint arXiv:1802.10521v3 dated 2019-09-15"
+    },
+    {
+      "id": "guth-maynard-2026-large-values",
+      "title": "New large value estimates for Dirichlet polynomials",
+      "authors": ["L. Guth", "J. Maynard"],
+      "url": "https://doi.org/10.4007/annals.2026.203.2.6",
+      "doi": "10.4007/annals.2026.203.2.6",
+      "kind": "peer-reviewed-paper",
+      "supports": ["zero-density-exponent-baseline"],
+      "version_note": "Ann. of Math. 203 (2026) issue 2, issued 2026-03-01; metadata retrieved 2026-08-12 by Crossref; preprint arXiv:2405.20552v2 dated 2026-04-07"
+    },
+    {
+      "id": "rodgers-tao-2020-dbn-nonnegative",
+      "title": "The de Bruijn-Newman constant is non-negative",
+      "authors": ["B. Rodgers", "T. Tao"],
+      "url": "https://doi.org/10.1017/fmp.2020.6",
+      "doi": "10.1017/fmp.2020.6",
+      "kind": "peer-reviewed-paper",
+      "supports": ["de-bruijn-newman-lower-bound"],
+      "version_note": "Forum of Mathematics Pi 8 (2020) e6; metadata retrieved 2026-08-12 by Crossref; preprint arXiv:1801.05914v5 dated 2021-07-03"
+    },
+    {
+      "id": "polymath15-2019-dbn-upper-bound",
+      "title": "Effective approximation of heat flow evolution of the Riemann xi function, and a new upper bound for the de Bruijn-Newman constant",
+      "authors": ["D. H. J. Polymath"],
+      "url": "https://doi.org/10.1007/s40687-019-0193-1",
+      "doi": "10.1007/s40687-019-0193-1",
+      "kind": "peer-reviewed-paper",
+      "supports": ["de-bruijn-newman-upper-bound"],
+      "version_note": "Res. Math. Sci. 6 (2019) article 31, issued 2019-08-26; metadata retrieved 2026-08-12 by Crossref; preprint arXiv:1904.12438v2 dated 2019-08-04"
+    },
+    {
+      "id": "tao-trudgian-yang-antedb",
+      "title": "Analytic Number Theory Exponent Database (ANTEDB)",
+      "authors": ["T. Tao", "T. Trudgian", "A. Yang"],
+      "url": "https://github.com/teorth/expdb",
+      "kind": "maintained-exponent-database",
+      "supports": ["zero-density-exponent-supersession-watch"],
+      "version_note": "live repository, HTTP 200 and last push 2026-08-11T23:07:46Z observed 2026-08-12; described in arXiv:2501.16779v1 dated 2025-01-28; a live database is a supersession tracker, not a fixed citable version"
     }
   ]
 }
