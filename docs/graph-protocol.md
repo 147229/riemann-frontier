@@ -39,6 +39,38 @@
 
 Edges carry evidence references and must not imply more than their type says. In particular, `adjacent-to` is not `depends-on`, and `verifies-finite-range` is not `proves`.
 
+### Declared leverage
+
+A `question` or `obstruction` node may carry an optional `if_resolved` block:
+
+```json
+"if_resolved": {
+  "actionable": true,
+  "unlocks": ["<node-id>", "..."],
+  "moves_baseline": ["<baseline-id>", "..."],
+  "note": "what movement would actually mean, and what it would not mean"
+}
+```
+
+`scripts/graph_report.py` uses it to print an open frontier queue ordered by
+`len(unlocks) + len(moves_baseline)`. This exists so the graph is a work queue and
+not only a record: without it, an agent arriving at the repository has to read every
+node to find out where effort would register at all.
+
+Three rules keep the queue honest.
+
+- Leverage is **declared, not inferred**. The number is whatever an author wrote
+  down, so it is an argument that can be disputed, not a measurement.
+- The validator checks that every named node and baseline **exists**. A queue that
+  can be inflated with names resolving to nothing is worse than no queue.
+- A node with no `if_resolved` is reported as **unscored**, never as low-leverage.
+  Unscored means nobody has argued about its value yet.
+
+Set `actionable: false` on a node that is a goal rather than a task, such as RH
+itself, so the ranking returns its decompositions instead of returning the goal.
+The `note` is required: a leverage claim without a statement of what movement would
+and would not mean is the exact overreach the charter forbids.
+
 ## Supervisory graph roles
 
 The workflow separates six functions inspired by supervisory Graph Engineering:

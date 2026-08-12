@@ -48,6 +48,7 @@ ROLES = {
     "auditor", "synthesizer", "steward",
 }
 INDEPENDENT_REVIEW_ROLES = {"verifier", "reproducer", "auditor"}
+LEVERAGE_NODE_TYPES = {"question", "obstruction"}
 
 
 class Validator:
@@ -140,7 +141,7 @@ class Validator:
                     self.error(f"status-transitions: undeclared target {target} from {origin}")
         return states
 
-    def validate_graph(self, sources: set[str]) -> set[str]:
+    def validate_graph(self, sources: set[str], baseline_ids: set[str]) -> set[str]:
         graph = self.load("frontier/graph.json")
         node_ids: set[str] = set()
         root_count = 0
@@ -158,6 +159,7 @@ class Validator:
                     self.error(f"node {node_id}: unknown source {source_id}")
         if root_count != 1:
             self.error(f"frontier graph must contain exactly one root-goal, found {root_count}")
+        self.validate_leverage(graph.get("nodes", []), node_ids, baseline_ids)
         edge_keys: set[tuple[str, str, str]] = set()
         for edge in graph.get("edges", []):
             key = (edge.get("from"), edge.get("to"), edge.get("type"))
@@ -178,16 +180,74 @@ class Validator:
             self.error("root-goal.json id is missing from graph")
         return node_ids
 
-    def validate_baseline(self, sources: set[str]) -> None:
+    def validate_baseline(self, sources: set[str]) -> set[str]:
         baseline = self.load("frontier/baseline.json")
+        items = baseline.get("baselines", [])
         seen: set[str] = set()
-        for item in baseline.get("baselines", []):
+        for item in items:
             if item.get("id") in seen:
                 self.error(f"baseline duplicate id {item.get('id')}")
             seen.add(item.get("id"))
             for source_id in item.get("source_ids", []):
                 if source_id not in sources:
                     self.error(f"baseline {item.get('id')}: unknown source {source_id}")
+            track = item.get("track")
+            if track is None:
+                self.warning(
+                    f"baseline {item.get('id')}: no track field, so it is invisible to "
+                    "per-track coverage in scripts/graph_report.py"
+                )
+            elif track not in TRACKS:
+                self.error(f"baseline {item.get('id')}: unsupported track {track}")
+            if "checked_on" in item and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(item["checked_on"])):
+                self.error(f"baseline {item.get('id')}: checked_on must be an ISO date")
+        for item in items:
+            target = item.get("superseded_by")
+            if target is not None and target not in seen:
+                self.error(f"baseline {item.get('id')}: superseded_by {target} is not a baseline id")
+        return seen
+
+    def validate_leverage(
+        self, nodes: list[dict[str, Any]], node_ids: set[str], baseline_ids: set[str]
+    ) -> None:
+        """Check the declared if_resolved block on question and obstruction nodes.
+
+        The block is optional; scripts/graph_report.py reports unscored nodes rather
+        than failing on them. What is checked is that a declared leverage claim
+        points at things that exist, so the queue cannot be inflated with names that
+        resolve to nothing.
+        """
+        for node in nodes:
+            resolved = node.get("if_resolved")
+            if resolved is None:
+                continue
+            node_id = node.get("id")
+            if node.get("type") not in LEVERAGE_NODE_TYPES:
+                self.error(
+                    f"node {node_id}: if_resolved is only meaningful on "
+                    f"{sorted(LEVERAGE_NODE_TYPES)} nodes"
+                )
+                continue
+            if not isinstance(resolved, dict):
+                self.error(f"node {node_id}: if_resolved must be an object")
+                continue
+            unknown = set(resolved) - {"actionable", "unlocks", "moves_baseline", "note"}
+            if unknown:
+                self.error(f"node {node_id}: unsupported if_resolved keys {sorted(unknown)}")
+            if not isinstance(resolved.get("actionable", True), bool):
+                self.error(f"node {node_id}: if_resolved.actionable must be a boolean")
+            for target in resolved.get("unlocks", []):
+                if target not in node_ids:
+                    self.error(f"node {node_id}: if_resolved.unlocks names unknown node {target}")
+                if target == node_id:
+                    self.error(f"node {node_id}: if_resolved.unlocks must not name itself")
+            for target in resolved.get("moves_baseline", []):
+                if target not in baseline_ids:
+                    self.error(
+                        f"node {node_id}: if_resolved.moves_baseline names unknown baseline {target}"
+                    )
+            if not str(resolved.get("note", "")).strip():
+                self.error(f"node {node_id}: if_resolved.note must say what movement would mean")
 
     def validate_claims(self, node_ids: set[str], sources: set[str], states: set[str]) -> None:
         claims_root = ROOT / "claims"
@@ -300,8 +360,8 @@ class Validator:
         self.validate_storage()
         sources = self.source_ids()
         states = self.validate_statuses()
-        node_ids = self.validate_graph(sources)
-        self.validate_baseline(sources)
+        baseline_ids = self.validate_baseline(sources)
+        node_ids = self.validate_graph(sources, baseline_ids)
         self.validate_claims(node_ids, sources, states)
         self.validate_reviews()
         for warning in self.warnings:
